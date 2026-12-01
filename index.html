@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>IGCSE Economics Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@700&display=swap">
+<style>
+/* VOICE: a calm, practical teacher's resource binder
+   IDEA: a ring binder with coloured tab dividers, each objective a divider card
+   PICTURE: the grid of objective cards with small drawn icons, then a resource sheet per objective
+   COLOUR and TYPE: the lessons' own teal #0F4C5C and orange #E36414 on white; Source Serif 4 + Source Sans 3
+   LAYOUT: tab strip, title, card grid; detail view replaces grid with back link */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1c22);--ink:light-dark(#1b2a33,#e6eff1);--mute:light-dark(#5c6e76,#9fb4ba);
+--teal:light-dark(#0f4c5c,#5fb3c4);--deep:#0f4c5c;--orange:#e36414;--card:light-dark(#eaf3f3,#13313a);--line:light-dark(#c9dadc,#24505c);--peach:light-dark(#fff1e6,#3a2516)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",Calibri,system-ui,sans-serif;overflow-x:clip}
+.top{background:#1d2f57;color:#fff;padding:18px max(5vw,16px) 0}
+.brand{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;margin-bottom:10px}.brand img{height:64px;width:auto;flex:none;display:block}.top .brand .sub{color:#dbe4f3;font-weight:600;font-size:15px}
+.top .brand p{margin:0}.top .school{color:#fff;font-size:17px;font-weight:700}
+.top p{margin:0 0 12px;font-weight:600;color:#cfe0e3;font-size:15px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;min-height:12px;padding-bottom:10px}
+.tabs .tab{border-radius:999px}
+.tab{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:10px 10px 0 0;padding:12px 22px;min-height:44px;cursor:pointer;background:#2c4a80;color:#e4ebf7}
+.tab[aria-selected=true]{background:var(--bg);color:var(--teal)}
+.tab:disabled{cursor:default;opacity:.55}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px)}
+h1{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 8px;color:var(--teal);text-wrap:balance}
+.lead{margin:0 0 28px;color:var(--mute);max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.obj{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:16px;align-items:center;background:var(--card);border-radius:14px;padding:18px 20px;min-height:104px;transition:transform .15s}
+.obj:hover{transform:translateY(-2px)}
+.obj:focus-visible,.tab:focus-visible,.back:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.obj svg{flex:none;width:56px;height:56px}
+.obj b{display:block;font-size:20px;line-height:1.2;color:var(--ink)}
+.obj span{font-size:14px;color:var(--mute)}
+.count{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--orange);color:#fff}
+.count.none{background:transparent;color:var(--mute);border:1px solid var(--line)}
+.back{all:unset;cursor:pointer;color:var(--teal);font-weight:700;display:inline-flex;align-items:center;min-height:44px;margin-bottom:8px}
+.head{display:flex;gap:18px;align-items:center;margin-bottom:24px}
+.head svg{flex:none;width:72px;height:72px}
+.head h1{margin:0}
+.def{background:var(--deep);color:#fff;border-radius:14px;padding:16px 20px;font-size:18px;font-weight:600;margin:0 0 24px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.box{border:2px solid var(--line);border-radius:14px;padding:18px 20px}
+.box h2{margin:0 0 12px;font-size:20px;color:var(--teal);display:flex;align-items:center;gap:10px}
+.box h2 i{font-style:normal;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--card);color:var(--teal)}
+.res{display:block;text-decoration:none;color:var(--ink);background:var(--card);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.res:hover{background:var(--peach)}
+.res b{display:block;color:var(--teal)}
+.res small{color:var(--mute);font-size:14px}
+.empty{margin:0;color:var(--mute);font-size:15px;background:repeating-linear-gradient(135deg,transparent 0 8px,var(--card) 8px 16px);border-radius:10px;padding:14px}
+.note{margin:24px 0 0;font-size:14px;color:var(--mute)}
+.practice{grid-column:1/-1}
+.calbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 10px}.mon{margin:0;font-size:22px;color:var(--teal)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal>b{font-size:13px;color:var(--mute);text-align:center;padding:4px 0}
+.cd{min-height:86px;background:var(--card);border-radius:8px;padding:4px;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.cd.off{background:transparent}.cd.now{outline:2px solid var(--orange)}
+.dn{font-size:13px;font-weight:700;color:var(--mute)}
+.chip{display:inline-block;font-size:12px;font-weight:600;line-height:1.3;padding:2px 6px;border-radius:6px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.t-lesson{background:#0f4c5c}.t-hw{background:#2a9d8f}.t-hol{background:#7b8f96}.t-event{background:#7b3fa0}.t-other{background:#5c6e76}.t-ass{background:#e36414}
+.more{font-size:12px;color:var(--mute)}
+.key{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 18px}
+.sub2{font-size:20px;color:var(--teal);margin:26px 0 10px}
+.dl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.dl li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:12px;padding:12px 14px}
+.dl li>div{flex:1}.dl li .chip{flex:none;margin-top:2px}.dl small{display:block;color:var(--mute);font-size:14px}.dl a{color:var(--teal)}
+.dl .nt{margin:4px 0 0;font-size:15px}.past{opacity:.7}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.add{margin:16px 0;border:2px dashed var(--line);border-radius:14px;padding:10px 14px}
+.add summary{cursor:pointer;font-weight:700;color:var(--teal);min-height:32px;display:flex;align-items:center}
+.add form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:10px}
+.add label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}.add label.w{grid-column:1/-1}
+.add input,.add select,.add textarea{font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.add textarea{min-height:0}.add .btn{justify-self:start}.fmsg{grid-column:1/-1;margin:0;color:var(--mute);font-size:14px}
+@media(max-width:600px){.cd{min-height:56px}.cd .chip{font-size:0;padding:0;height:6px;border-radius:3px}.tab{padding:10px 14px;font-size:15px}}
+.vt{font-size:clamp(26px,4vw,38px)}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;border-radius:14px;background:var(--card);outline:none}
+.strip:focus-visible{outline:3px solid var(--orange)}
+.pg{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;display:flex;justify-content:center;align-items:flex-start;padding:12px}
+.pg img{display:block;min-height:120px;width:100%;max-width:100%;height:auto;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.15);background:#fff}
+.pg.book img{max-width:min(100%,780px)}
+.vbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;position:sticky;bottom:0;background:var(--bg);padding:10px 0}
+.vc{color:var(--mute);font-weight:600;text-align:center}
+.qcard{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--peach);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.qcard b{color:var(--ink)}.qcard small{display:block;color:var(--mute);font-size:14px}
+.btn{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer;background:var(--deep);color:#fff}
+.btn.o{background:var(--orange)}.btn.ghost{background:transparent;color:var(--teal);border:2px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}.btn:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.qtext{background:var(--peach);border-radius:14px;padding:16px 20px;font-size:18px;font-weight:600;margin:0 0 12px}
+.ctx{background:var(--card);border-radius:14px;padding:12px 16px;margin:0 0 12px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.tools .btn.on{background:var(--orange)}
+.pad{position:relative;height:clamp(320px,55vh,560px);border:2px solid var(--line);border-radius:14px;background:#fff repeating-linear-gradient(#fff 0 39px,#dbe7e9 39px 40px);touch-action:none;overflow:hidden;cursor:crosshair}
+.pad.lg{height:clamp(420px,75vh,760px)}.pad.xl{height:clamp(560px,110vh,1100px)}
+.tmr{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bg);padding:10px 0;margin-bottom:6px;border-bottom:2px solid var(--line)}
+.tmr>div{display:flex;align-items:baseline;gap:8px;margin-right:auto}.tlab{font-size:14px;color:var(--mute);font-weight:600}
+.tm{font-family:"Source Serif 4",Georgia,serif;font-size:34px;color:var(--teal);font-variant-numeric:tabular-nums;min-width:4ch}
+.tmr.low .tm{color:var(--orange)}.tmr.over .tm{color:#c0392b}
+.extract{border:2px solid var(--ink);border-radius:6px;padding:14px 18px;margin:0 0 14px;background:var(--bg)}
+.extract h2{margin:0 0 6px;font-size:15px;letter-spacing:.02em;color:var(--ink)}.extract p{margin:0;font-size:17px;line-height:1.6}
+.mks{color:var(--mute);font-weight:600;white-space:nowrap}
+.tg{display:inline-block;font-size:12px;font-weight:800;color:#fff;border-radius:6px;padding:1px 7px;margin:0 3px;vertical-align:1px}
+.tg-k{background:#2e6fd8}.tg-ap{background:#1e8a5a}.tg-an{background:#d35a12}.tg-ev{background:#7b3fa0}.mk1{color:var(--orange)}
+.keyl{font-size:14px;color:var(--mute);margin:8px 0 0}
+.cklist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.cklist label{display:flex;gap:10px;align-items:flex-start;background:var(--card);border-radius:10px;padding:12px 14px;cursor:pointer;min-height:44px}
+.cklist input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--orange)}
+.bands p{margin:0 0 6px;font-size:15px}.bands b{color:var(--teal);display:inline-block;min-width:3.4em}
+.mkrow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.mkb{font:inherit;font-weight:700;font-size:17px;width:46px;height:46px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.mkb.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.selfres{margin-top:14px;background:var(--card);border-radius:14px;padding:16px 18px}.selfres h3{font-size:16px;color:var(--teal);margin:12px 0 4px}.selfres ul{margin:0;padding-left:20px}
+.demo{background:var(--peach);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:15px}
+.mq{display:flex;flex-direction:column;gap:4px;font-weight:600;color:var(--mute);font-size:14px}.mq select{font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+label.btn{display:inline-flex;align-items:center}
+.mrow{border:2px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;display:flex;flex-direction:column;gap:10px}
+.mhead{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}.mhead .read{flex:1}
+.mrow label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
+.mrow input,.mrow textarea{font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.mrow input[type=number]{width:90px}.mhead input{width:110px}
+.mimg{max-width:100%;max-height:420px;object-fit:contain;border-radius:10px;background:#fff;align-self:flex-start}
+.mres{display:flex;flex-direction:column;gap:10px;background:var(--card);border-radius:12px;padding:12px}
+.linkbox{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}.qr{background:#fff;padding:8px;border-radius:8px;flex:none}
+.lk{width:100%;font-size:13px!important}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:14px}
+.tile{font:inherit;cursor:pointer;aspect-ratio:1/1;border:0;border-radius:18px;background:var(--card);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;text-align:center;transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(15,76,92,.18)}.tile:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.tile svg{width:64px;height:64px}.tile b{font-size:18px;line-height:1.2}.tile span{font-size:13px;color:var(--mute);font-weight:600}
+.crumb{color:#fff;font-weight:700;align-self:center;padding:0 6px}
+.spc{display:block;font-size:13px;font-weight:700;color:var(--orange);margin-bottom:2px}
+@media(max-width:400px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile svg{width:48px;height:48px}.tile b{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+.hwrow{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:10px}.hwt b{display:block;color:var(--teal)}.hwt p{margin:4px 0 0}
+.hwrow .go{margin-top:8px}.sctxt{margin-top:10px;background:var(--peach);border-radius:10px;padding:12px 14px;font-size:15px}
+.src{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;margin-bottom:4px}.src-sme{background:#0f4c5c;color:#fff}.src-teacher{background:var(--line);color:var(--ink)}
+.seg{display:inline-flex;background:var(--card);border-radius:999px;padding:4px;gap:4px;margin:4px 0 14px}
+.seg button{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;background:transparent;color:var(--teal)}
+.seg button[aria-selected=true]{background:var(--deep);color:#fff}
+.sowwrap{border:2px solid var(--line);border-radius:12px;max-height:75vh;overflow:auto}
+table.sow{border-collapse:separate;border-spacing:0;width:100%;min-width:860px;font-size:14px}
+.sow th,.sow td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.sow thead th{position:sticky;top:0;z-index:2;background:#1f3b63;color:#fff;font-weight:700}
+.sow tbody th{position:sticky;left:0;z-index:1;background:var(--bg);white-space:nowrap;font-weight:700}
+.sow .c{text-align:center;white-space:nowrap}.sow .nt{color:var(--mute);font-size:13px}
+.sow tr.r-hol td,.sow tr.r-hol th{background:#fff176;color:#1b2a33}
+.sow tr.r-mock td,.sow tr.r-mock th,.sow tr.r-exam td,.sow tr.r-exam th{background:#4a78c8;color:#fff}
+.sow tr.r-hol .nt,.sow tr.r-mock .nt,.sow tr.r-exam .nt{color:inherit}
+.sow .band{text-align:center;font-weight:700}.sow tr.r-one .band{font-weight:600}
+.sow tr.r-now th{box-shadow:inset 4px 0 0 var(--orange)}.sow tr.r-now td{outline:0;background-image:linear-gradient(rgba(227,100,20,.12),rgba(227,100,20,.12))}
+.sow.exams{min-width:620px}
+.qg{font-size:16px;color:var(--teal);margin:16px 0 8px}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%}
+textarea{width:100%;min-height:300px;font:inherit;font-size:16px;padding:14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+.go{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.go span{color:var(--mute);font-size:14px}
+.result{margin-top:20px;border-radius:14px;border:2px solid var(--teal);padding:18px 20px}
+.score{font-family:"Source Serif 4",Georgia,serif;font-size:48px;color:var(--teal);line-height:1}
+.result h3{margin:16px 0 6px;font-size:17px;color:var(--teal)}
+.result ul{margin:0;padding-left:22px}.result p{margin:0}
+.read{font-style:italic;color:var(--mute);white-space:pre-wrap}
+.model{margin-top:14px;background:var(--card);border-radius:12px;padding:14px 16px;white-space:pre-wrap}
+.err{color:var(--orange);font-weight:600}
+@media(prefers-reduced-motion:reduce){.obj{transition:none}}
+.sow .off2{font-size:12px;font-weight:700;color:#8a5a00;background:#fff8d6;min-width:130px;white-space:normal}
+.spect{width:100%;border-collapse:collapse;font-size:14px}.spect th{text-align:left;padding:6px 10px 6px 0;width:90px;vertical-align:top;color:#1d2f57}.spect td{padding:6px 0;border-bottom:1px solid #e6e9f0}
+.specl{list-style:none;margin:0 0 12px;padding:0}.specl li{border-bottom:1px solid #eef0f5}.specl li>a,.specl li{display:block;padding:9px 2px;color:inherit;text-decoration:none;font-size:15px}.specl li>a{padding:0}.specl small{float:right;color:#1d2f57;font-weight:600}.specl small.soon{color:#999;font-weight:400}.qg a{color:inherit}
+.sowhw{display:block;color:#1d2f57;font-weight:600;text-decoration:none}.sowhw small{font-weight:400;text-decoration:underline}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="brand"><img src="logo.jpg" alt="Kings’ School Al Barsha"><p class="sub">Year 11 Edexcel IGCSE Economics · Ms Wilson</p></div>
+<nav class="tabs" role="tablist" id="tabs"></nav>
+</header>
+<main class="wrap" id="main"></main>
+<script>
+{
+const L4='https://claude.ai/artifact/DskW6DZHpcnWupvrFgLiJ4';
+const ic={
+growth:'<rect x="6" y="34" width="10" height="16" rx="2" fill="#2a9d8f"/><rect x="21" y="24" width="10" height="26" rx="2" fill="#2a9d8f"/><rect x="36" y="12" width="10" height="38" rx="2" fill="#0f4c5c"/><path d="M8 28 L26 16 L34 20 L50 6" stroke="#e36414" stroke-width="4" fill="none" stroke-linecap="round"/>',
+unemp:'<circle cx="18" cy="16" r="7" fill="#0f4c5c"/><path d="M6 46c0-10 5-16 12-16s12 6 12 16z" fill="#0f4c5c"/><circle cx="40" cy="20" r="6" fill="#2a9d8f"/><path d="M30 46c0-9 4-14 10-14s10 5 10 14z" fill="#2a9d8f"/><circle cx="44" cy="44" r="9" fill="#e36414"/><path d="M40 44h8" stroke="#fff" stroke-width="3"/>',
+infl:'<rect x="8" y="10" width="34" height="40" rx="4" fill="#0f4c5c"/><text x="25" y="38" font-size="22" font-weight="700" fill="#fff" text-anchor="middle" font-family="Source Sans 3,sans-serif">£</text><path d="M44 30 L50 22 L56 30" stroke="#e36414" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M50 23 V44" stroke="#e36414" stroke-width="4" stroke-linecap="round"/>',
+bop:'<path d="M28 8 V48" stroke="#0f4c5c" stroke-width="4"/><path d="M10 18 H46" stroke="#0f4c5c" stroke-width="4" stroke-linecap="round"/><path d="M4 36 L10 18 L16 36z" fill="#2a9d8f"/><path d="M40 36 L46 18 L52 36z" fill="#e36414"/><rect x="18" y="46" width="20" height="5" rx="2" fill="#0f4c5c"/>',
+redis:'<circle cx="14" cy="38" r="10" fill="#2a9d8f"/><circle cx="42" cy="20" r="12" fill="#0f4c5c"/><path d="M26 16 C18 16 14 20 14 26" stroke="#e36414" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M10 24 L14 28 L18 24" stroke="#e36414" stroke-width="3" fill="none"/>',
+env:'<path d="M28 50 V28" stroke="#0f4c5c" stroke-width="4"/><path d="M28 30 C10 30 8 14 10 6 C24 6 30 16 28 30z" fill="#2a9d8f"/><path d="M28 34 C44 34 48 22 46 14 C34 14 28 22 28 34z" fill="#0f4c5c"/>',
+fiscal:'<path d="M6 22 L28 8 L50 22z" fill="#0f4c5c"/><rect x="10" y="24" width="6" height="18" fill="#2a9d8f"/><rect x="25" y="24" width="6" height="18" fill="#2a9d8f"/><rect x="40" y="24" width="6" height="18" fill="#2a9d8f"/><rect x="6" y="44" width="44" height="6" rx="2" fill="#0f4c5c"/><circle cx="48" cy="12" r="7" fill="#e36414"/><text x="48" y="16" font-size="10" font-weight="700" fill="#fff" text-anchor="middle" font-family="Source Sans 3,sans-serif">£</text>',
+monetary:'<circle cx="24" cy="28" r="18" fill="#0f4c5c"/><text x="24" y="35" font-size="18" font-weight="700" fill="#fff" text-anchor="middle" font-family="Source Sans 3,sans-serif">%</text><path d="M44 40 V14" stroke="#e36414" stroke-width="4" stroke-linecap="round"/><path d="M38 20 L44 13 L50 20" stroke="#e36414" stroke-width="4" fill="none" stroke-linecap="round"/>',
+supply:'<rect x="6" y="28" width="44" height="22" rx="3" fill="#0f4c5c"/><path d="M6 28 L18 18 V28 L30 18 V28 L42 18 V28" fill="#2a9d8f"/><rect x="40" y="6" width="7" height="16" fill="#0f4c5c"/><rect x="12" y="36" width="8" height="8" fill="#fff"/><rect x="26" y="36" width="8" height="8" fill="#e36414"/>',
+book:'<path d="M28 12 C20 6 10 6 4 8 V46 C10 44 20 44 28 50 C36 44 46 44 52 46 V8 C46 6 36 6 28 12z" fill="#0f4c5c"/><path d="M28 12 V50" stroke="#fff" stroke-width="2"/><path d="M10 18h12M10 25h12M34 18h12M34 25h12" stroke="#9fd3cc" stroke-width="2.5" stroke-linecap="round"/>',
+hw:'<rect x="8" y="6" width="36" height="44" rx="4" fill="#0f4c5c"/><path d="M15 17h22M15 25h22M15 33h14" stroke="#9fd3cc" stroke-width="3" stroke-linecap="round"/><path d="M34 46 L50 30 L54 34 L38 50 L32 52z" fill="#e36414"/>',
+trade:'<circle cx="28" cy="28" r="20" fill="#0f4c5c"/><path d="M8 28h40M28 8c-8 8-8 32 0 40M28 8c8 8 8 32 0 40" stroke="#9fd3cc" stroke-width="2.5" fill="none"/><path d="M18 22 L42 36" stroke="#e36414" stroke-width="4" stroke-linecap="round"/><path d="M36 40l8-3-3 8z" fill="#e36414"/>',
+cal:'<rect x="6" y="10" width="44" height="40" rx="5" fill="#0f4c5c"/><rect x="6" y="10" width="44" height="10" rx="5" fill="#e36414"/><path d="M16 6v10M40 6v10" stroke="#1b2a33" stroke-width="4" stroke-linecap="round"/><g fill="#9fd3cc"><rect x="12" y="26" width="8" height="7" rx="1"/><rect x="24" y="26" width="8" height="7" rx="1"/><rect x="36" y="26" width="8" height="7" rx="1"/><rect x="12" y="37" width="8" height="7" rx="1"/><rect x="24" y="37" width="8" height="7" rx="1"/></g>',
+controls:'<rect x="10" y="6" width="36" height="44" rx="4" fill="#0f4c5c"/><path d="M18 18h20M18 26h20M18 34h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="42" cy="42" r="10" fill="#e36414"/><path d="M36 42h12" stroke="#fff" stroke-width="3"/>',
+exam:'<rect x="10" y="6" width="36" height="44" rx="4" fill="#2a9d8f"/><path d="M18 16h20M18 24h20" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M18 36l6 6 12-14" stroke="#e36414" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+conflict:'<path d="M8 40 L24 16" stroke="#0f4c5c" stroke-width="6" stroke-linecap="round"/><path d="M48 40 L32 16" stroke="#2a9d8f" stroke-width="6" stroke-linecap="round"/><circle cx="28" cy="12" r="7" fill="#e36414"/><path d="M8 48 H48" stroke="#0f4c5c" stroke-width="4" stroke-linecap="round"/>'
+};
+const D={
+fiscal1:{t:'Fiscal Lesson 1: taxation, spending, borrowing',n:53},
+fiscal2:{t:'Fiscal Lesson 2: deficits, surpluses, national debt',n:44},
+fiscal3:{t:'Fiscal Lesson 3: Budget Meeting simulation',n:32},
+monetary1:{t:'Monetary Lesson 1: interest rates and Bank Rate',n:39},
+monetary2:{t:'Monetary Lesson 2: impact on objectives, QE, current account',n:49},
+supply1:{t:'Supply-side Lesson 1: output, PPC, education and training',n:41},
+supply2:{t:'Supply-side Lesson 2: privatisation, deregulation and tax cuts (booklet pp. 43–46)',n:24},
+exam:{t:'Exam practice: government policies',n:27},
+growth1:{t:'Economic Growth Lesson 1: knowledge and skills',n:14},growth2:{t:'Economic Growth Lesson 2',n:13},growth3:{t:'Economic Growth Lesson 3',n:20},
+infl1:{t:'Inflation Lesson 1',n:20},infl2:{t:'Inflation Lesson 2',n:16},infl3:{t:'Inflation Lesson 3',n:20},
+unemp1:{t:'Unemployment Lesson 1',n:18},unemp2:{t:'Unemployment Lesson 2',n:20},unemp3:{t:'Unemployment Lesson 3',n:18},
+ca1:{t:'Current Account Lesson 1',n:23},ca2:{t:'Current Account Lesson 2',n:20},ca3:{t:'Current Account Lesson 3',n:16},
+ovabc:{t:'Macroeconomic objectives overview (a–c)',n:35},ovdef:{t:'Macroeconomic objectives overview (d–f)',n:30},
+qbabc:{t:'12-mark question bank (a–c)',n:4,doc:1},qbdef:{t:'12-mark question bank (d–f)',n:4,doc:1}
+};
+const ov=(deck,f,l,t)=>({deck,f,l,t});
+const bk=(book,t,f,l)=>({book,t,f,l});
+const HWX=[];
+const O=[
+{id:'growth',sp:'2.1.1 (a)',st:'Economic growth',t:'Economic growth',d:'Economic growth = a rise in real GDP: the economy produces more goods and services.',
+ s:[{deck:'growth1'},{deck:'growth2'},{deck:'growth3'},ov('ovabc',3,14,'Overview lesson: economic growth'),{t:'Macroeconomics Lesson 4',n:'Slides 6–9: the four objectives, causes of growth. Slides 20–22: the economic cycle.',u:L4}],x:[ov('qbabc',2,2,'12-mark question: economic growth')],
+ b:[bk('macro','Lesson 1: knowledge and skills',5,8),bk('macro','Lesson 2: growth and unemployment',9,9),bk('macro','Lesson 3: GDP and mixed questions',10,14)]},
+{id:'inflation',sp:'2.1.1 (b)',st:'Low and stable inflation',k:'infl',t:'Low and stable inflation',d:'Inflation = a rise in the general level of prices over time.',
+ s:[{deck:'infl1'},{deck:'infl2'},{deck:'infl3'},ov('ovabc',15,24,'Overview lesson: low and stable inflation'),{t:'Macroeconomics Lesson 4',n:'Slides 10–15: demand-pull and cost-push, why low inflation matters, the Cyprus 3-mark question.',u:L4}],x:[ov('qbabc',3,3,'12-mark question: low and stable inflation')],
+ b:[bk('macro','Lesson 1',16,26),bk('macro','Lesson 2',27,34),bk('macro','Lesson 3',35,43)],q:['cyprus']},
+{id:'unemployment',sp:'2.1.1 (c)',st:'Low unemployment',k:'unemp',t:'Low unemployment',d:'Unemployment = people of working age who are willing and able to work but cannot find a job.',
+ s:[{deck:'unemp1'},{deck:'unemp2'},{deck:'unemp3'},ov('ovabc',25,34,'Overview lesson: low unemployment'),{t:'Macroeconomics Lesson 4',n:'Slides 16–19: types of unemployment, effects on government finances, then the Vietnam 6-mark question.',u:L4}],x:[ov('qbabc',4,4,'12-mark question: low unemployment')],
+ b:[bk('macro','Lesson 1',45,53),bk('macro','Lesson 2',54,62),bk('macro','Lesson 3',63,72)],q:['vietnam']},
+{id:'balance-of-payments',sp:'2.1.1 (d)',st:'Surplus or balance on the current account of the balance of payments',k:'bop',t:'Current account of the balance of payments',d:'A balance or surplus on the current account: exports and imports of goods and services roughly balance.',
+ s:[{deck:'ca1'},{deck:'ca2'},{deck:'ca3'},ov('ovdef',3,11,'Overview lesson: current account')],x:[ov('qbdef',2,2,'12-mark question: current account')],
+ b:[bk('macro','Lesson 1: what is the current account?',74,76),bk('macro','Lesson 2: exchange rates and why deficits happen',77,80),bk('macro','Lesson 2 activity: Currency Wars',84,86),bk('macro','Lesson 3: the impact of a deficit',81,83)]},
+{id:'environment',sp:'2.1.1 (e)',st:'Protection of the environment',k:'env',t:'Protection of the environment',d:'Growing the economy without lasting damage to the environment.',s:[ov('ovdef',12,20,'Overview lesson: protection of the environment')],x:[ov('qbdef',3,3,'12-mark question: protection of the environment')],
+ b:[bk('macro','Lesson 1: business activity that damages the environment',88,91),bk('macro','Lesson 2: government intervention',92,98)]},
+{id:'redistribution',sp:'2.1.1 (f)',st:'Redistribution of income',k:'redis',t:'Redistribution of income',d:'Reducing the gap between people on high and low incomes.',s:[ov('ovdef',21,29,'Overview lesson: redistribution of income')],x:[ov('qbdef',4,4,'12-mark question: redistribution of income')],
+ b:[bk('macro','Lesson 1: income inequality and poverty',100,103),bk('macro','Lesson 2: government intervention to reduce inequality',104,109)]}
+];
+const P=[
+{id:'fiscal-policy',sp:'2.1.2 (a)',st:'Fiscal policy – government revenue and government expenditure',k:'fiscal',t:'Fiscal policy',d:'Fiscal policy = changing government spending and taxation to influence the economy.',
+ s:[{deck:'fiscal1'},{deck:'fiscal2'},{deck:'fiscal3'}],
+ b:[bk('gov','Lesson 1: taxes and government spending',5,11),bk('gov','Lesson 2: deficits, surpluses and debt',12,19),bk('gov','Lesson 3: the Budget Meeting',20,25)],q:['f13','f17','f5','f6','f9','f15','f19','f14','f20']},
+{id:'monetary-policy',sp:'2.1.2 (b)',st:'Monetary policy – focused on interest rate changes',k:'monetary',t:'Monetary policy',d:'Monetary policy = changing interest rates and the money supply to influence the economy. It is usually run by the central bank.',
+ s:[{deck:'monetary1'},{deck:'monetary2'}],
+ b:[bk('gov','Lesson 1: interest rates and central banks',27,31),bk('gov','Lesson 2: interest rates, objectives and QE',32,37)],q:['m1','m3','m5','m4','m2']},
+{id:'supply-side-policies',sp:'2.1.2 (c)',st:'Supply-side policy',k:'supply',t:'Supply-side policies',d:'Supply-side policies = policies that increase the economy’s capacity to produce, e.g. education and training, infrastructure, privatisation.',
+ s:[{deck:'supply1'},{deck:'supply2'}],
+ b:[bk('gov','Lesson 1: productivity and total output',39,42),bk('gov','Lesson 2: competition and incentives',43,46)],q:['s3','s2']},
+{id:'government-controls',k:'controls',sp:'2.1.2 (d)',st:'Government controls',t:'Government controls',d:'Government controls = rules that change how firms and people behave: regulation, legislation, fines and pollution permits.',s:[],
+ b:[bk('gov','Lesson 1: regulation, legislation and fines',48,50),bk('gov','Lesson 2: pollution permits and choosing a control',51,54)],q:['c1','c2','c3','c4']},
+{id:'policies-homework',k:'hw',sp:'2.1.2',st:'Homework for every lesson',t:'Homework',d:'One homework for each topic: a longer exam question, the booklet page to write it on, and a scaffold if you need help.',s:[],b:[],x:HWX},
+{id:'policies-booklet',sp:'2.1.2',st:'Government policies: the whole booklet',k:'book',t:'Government policies booklet',d:'The whole printed booklet for section 2.1.2: fiscal policy, monetary policy, supply-side policy and government controls. Each lesson\u2019s pages are also in its own section.',s:[],
+ b:[bk('gov','The whole booklet (54 pages)',1,54)]},
+{id:'policy-exam-practice',sp:'2.1.2',st:'Exam practice across all government policies',k:'exam',t:'Exam practice',d:'Past-paper style questions across all the government policies, with colour-coded model answers.',
+ s:[{deck:'exam'}],b:[]}
+];
+
+const TR=[
+{id:'trade-free-trade',k:'trade',sp:'2.2.2 (a)',st:'Advantages and disadvantages of free trade',t:'Free trade: advantages and disadvantages',d:'Free trade = trade between countries with no barriers such as tariffs or quotas.',s:[],b:[]},
+{id:'trade-reasons',k:'trade',sp:'2.2.2 (b)',st:'Reasons for protection',t:'Reasons for protection',d:'Why governments protect their own industries from foreign competition.',s:[],b:[]},
+{id:'trade-methods',k:'trade',sp:'2.2.2 (c)',st:'Methods of protection',t:'Methods of protection',d:'How governments restrict imports, e.g. tariffs, quotas and subsidies.',s:[],b:[]},
+{id:'trade-blocs',k:'trade',sp:'2.2.2 (d)',st:'Modern trading blocs',t:'Modern trading blocs',d:'Groups of countries that agree to reduce trade barriers between their members.',s:[],b:[]},
+{id:'trade-wto',k:'trade',sp:'2.2.2 (e)',st:'Role of the World Trade Organization (WTO)',t:'The World Trade Organization (WTO)',d:'The international body that sets the rules of world trade and settles disputes.',s:[],b:[]},
+{id:'trade-patterns',k:'trade',sp:'2.2.2 (f)',st:'Trade patterns of developed and developing countries',t:'Trade patterns',d:'What developed and developing countries export and import, and who they trade with.',s:[],b:[]}
+];
+const HOME={id:'',kind:'home',items:[],h:'Home'};
+const T=[
+{id:'macro',k:'growth',sp:'2.1.1',tab:'Macro objectives',h:'Macroeconomic objectives',lead:'Section 2.1.1: the government\u2019s main aims for the whole economy. Choose an objective to open its slides, booklet pages and exam practice.',items:O},
+{id:'policies',k:'fiscal',sp:'2.1.2 (a)–(d)',tab:'Government policies',h:'Government policies',lead:'Section 2.1.2 (a)\u2013(d): the tools a government uses to reach its objectives, including government controls. Choose a policy to open its slides, booklet pages and exam practice.',items:P},
+{id:'trade',k:'trade',sp:'2.2.2',tab:'International trade',h:'International trade',lead:'Section 2.2.2, taught after the January mocks. Choose a spec point to open its slides, booklet pages and exam practice.',items:TR},
+{id:'spec',k:'book',sp:'Edexcel 4EC1, Paper 2',tab:'Specification',h:'Specification',items:[],kind:'spec'},
+{id:'assessments',k:'exam',sp:'Mocks, RPs and exams',tab:'Assessments',h:'Assessments',items:[],kind:'ass'},
+{id:'calendar',k:'cal',sp:'Dates and scheme of work',tab:'Calendar',h:'Calendar',items:[],kind:'cal'}
+];
+let cur=HOME;
+const Q={
+cyprus:{t:'Q1(g) Cyprus: why low and stable inflation matters',m:3,from:'inflation',
+ ctx:'The rate of inflation in Cyprus decreased from 3.1% in September to 3% in October.',
+ q:'Explain one reason why low and stable inflation is a macroeconomic objective for a country such as Cyprus.',
+ ms:'"Explain" question, 3 marks, for ONE reason developed into a linked chain.\n1 mark: identifies a valid reason, e.g. keeps exports price competitive; protects real incomes (purchasing power); gives firms certainty to plan and invest; protects the value of savings.\n1 mark: explains how low inflation leads to this (a linked step).\n1 mark: develops the consequence, e.g. demand for exports stays high so jobs and growth are protected. Applying it to Cyprus (e.g. tourism) is good practice.\nIf several reasons are given, credit only the best one. No marks for just defining inflation.',
+ model:'Low and stable inflation keeps Cyprus’s exports price competitive (1). If prices in Cyprus rise more slowly than in other countries, its goods and services, such as tourism, stay relatively cheap for foreign buyers (1). So demand for Cyprus’s exports stays high, which protects jobs and economic growth (1).'},
+vietnam:{t:'Q3(d) Vietnam: falling unemployment and tax revenue',m:6,from:'unemployment',
+ ctx:'Figure 5 shows Vietnam’s quarterly unemployment rate fell from 2.3% in January 2017 to 2.15% in October 2019.',
+ q:'With reference to the data above and your knowledge of economics, analyse the impact of falling unemployment rates on tax revenues for a country such as Vietnam.',
+ ms:'"Analyse" question, 6 marks: Knowledge 2, Application 2, Analysis 2. No evaluation is needed.\nKnowledge (up to 2): e.g. when unemployment falls more people earn an income; correct use of direct tax (income tax) and indirect tax (VAT); fewer unemployment benefits paid.\nApplication (up to 2): uses the data, e.g. the fall from 2.3% to 2.15%, and/or refers to Vietnam.\nAnalysis (up to 2): developed chains of reasoning, e.g. more people in work, so more income tax paid, so direct tax revenue rises; more consumer spending, so more VAT paid, so indirect tax revenue rises; higher firm profits, so more corporation tax.\nTwo developed points are expected for full marks.',
+ model:'Figure 5 shows Vietnam’s unemployment rate fell from 2.3% in January 2017 to 2.15% in October 2019 (App). When unemployment falls, more people are in work and earning an income (K). This means more people pay income tax, so the government’s direct tax revenue rises (An). As incomes rise, some people move into higher tax bands, which increases tax revenue further (An).\n\nFalling unemployment also increases indirect tax revenue, such as VAT (K). With more Vietnamese workers earning wages, consumer spending increases (App). This means more VAT is paid on goods and services, and firms selling more make higher profits, so they pay more corporation tax (An). The government also spends less on unemployment benefits, so it has more money for areas such as education (An).'}
+};
+
+const LV={
+2:'2 marks: 1 mark for each correct, distinct point (definition: 1 for the core idea, 1 for the development). For a calculation: 1 for correct working, 1 for the correct answer with units; no marks for a formula alone.',
+3:'3-mark Explain: 1 mark to identify a valid point, 1 mark to develop/explain it, 1 mark for applying it to the context or extending the chain. Credit only ONE point.',
+6:'6-mark Analyse (Pearson levels, Application 3 + Analysis 3). Level 1 (1-2): isolated knowledge, little or no use of the data. Level 2 (3-4): some use of the data, a partly developed chain of reasoning. Level 3 (5-6): data from the question used accurately, ONE well-developed chain with clear connectives (so, which means, therefore, leading to). No conclusion or evaluation is needed.',
+9:'9-mark Assess (Application 3 + Analysis 3 + Evaluation 3). Two paragraphs: one developed chain with data, then a "However" paragraph that evaluates (limits, other side) also using the data. Level 1 (1-3): mostly knowledge, little data or evaluation. Level 2 (4-6): data used, chains partly developed, evaluation asserted. Level 3 (7-9): data used throughout, developed chains, evaluation that is reasoned and supported. No conclusion needed.',
+12:'12-mark Evaluate (Application 4 + Analysis 4 + Evaluation 4). Three paragraphs: a developed chain with data, a "However" paragraph, and a concluding judgement that says what it depends on (short v long term). Level 1 (1-4): knowledge, little data. Level 2 (5-8): data used, partly developed chains, some evaluation. Level 3 (9-12): data used throughout, developed chains on both sides, and a supported conclusion. Without a conclusion, cap at 8.'
+};
+const MINS={2:3,3:4,6:8,9:12,12:15};
+const fq=(g,t,m,ctx,q,model)=>({t,m,from:'fiscal-policy',grp:g,ctx,q,ms:LV[m],model});
+const L1='Lesson 1: taxes and government spending',L2='Lesson 2: deficits, surpluses and debt',L3='Lesson 3: the Budget Meeting';
+const FQ={
+f1:fq(L1,'Define fiscal policy',2,'','What is meant by the term fiscal policy?','Fiscal policy is the decisions a government makes about its spending, taxation and borrowing [1] in order to affect the level of demand in the economy [1].'),
+f2:fq(L1,'Direct taxes: UK, February 2023',2,'Figure 1 shows selected UK Government receipts from taxation in February 2023 (£bn): Income tax 20.0; Sales tax (VAT/GST) 14.3; Business tax 7.6; Excise duties 3.7; Customs duties 0.4.','Calculate the total amount of revenue in £bn raised by direct taxes in February 2023. You are advised to show your working.','Direct taxes are charged on income, wealth and profit, so the direct taxes are income tax and business tax: £20.0bn + £7.6bn [1] = £27.6bn [1]. No second mark without £bn.'),
+f3:fq(L1,'Italy: business taxes and productivity',3,'In March 2023, as part of its supply-side policy, the Italian Government announced business taxes would be reduced from 27% to 24% in January 2024.','Explain the likely impact on productivity of this change in business taxes for a country such as Italy.','The likely impact is that productivity rises [1], because cutting Italian business taxes from 27% to 24% leaves firms with more of the profit they earn [1], which they can invest in new technology and in training their workers, so each employee produces more output per hour than before [1].'),
+f4:fq(L1,'Sweden: unemployment and benefits',3,'The Swedish economy has been in recession since 2023 and is expected to remain in recession until 2025. As a result, the demand for labour has fallen which has caused unemployment to increase.','Explain one impact of rising unemployment on government spending on benefits in a country such as Sweden.','More people become unemployed and are entitled to claim unemployment benefits [1]. The government is legally obliged to pay these (mandatory spending), so spending on benefits in Sweden rises [1]. At the same time tax revenue falls, so the fiscal deficit widens or there is less to spend on other services [1].'),
+f7:fq(L1,'Sofia’s net pay',2,'UK income tax rates 2020–2021: 0 to £12,500: 0%; £12,501 to £50,000: 20%; £50,001 to £150,000: 40%; over £150,000: 45%. Sofia earns £35,000 as a teacher, so she only pays 20% tax on £22,500 of her salary.','Calculate the net pay in £ for Sofia. You are advised to show your working.','Tax paid = £22,500 × 20% = £4,500 [1]. Net pay = £35,000 − £4,500 = £30,500 [1]. Only 1 mark if the £ sign is missing.'),
+f8:fq(L1,'Germany: falling unemployment and tax revenue',3,'In 2018 the average number of job seekers in Germany decreased by 0.5% to 5.2% and was lower than at any time since 1991.','Explain one impact of falling unemployment rates on tax revenue for a country such as Germany.','One impact is that revenue from direct taxes rises [1], because with German unemployment falling by 0.5% to 5.2%, more people are in work and earning a wage on which income tax is charged [1], so the German Government collects more tax revenue while also paying out less in unemployment benefits [1].'),
+f5:fq(L1,'Ghana: education spending and the quality of labour',6,'The government in Ghana has been advised to use the tax revenue from oil production to increase spending on education and training. More spending on education will mean more years of schooling. More spending on training will mean employees will understand how to do their job better. Both should mean workers are more productive. However, by investing in education and training, they will forgo spending on other parts of the economy.','With reference to the data above and your knowledge of economics, analyse the impact of increased spending on education and training on the quality of labour in Ghana.','More spending on education means more years of schooling [K], so workers gain more skills, and training means employees understand their job better [Ap], which means the quality of labour rises, therefore workers produce more per hour, leading to higher output, resulting in higher wages and economic growth for Ghana [An].'),
+f6:fq(L1,'UK: cutting VAT and the standard of living',6,'The rate of Value Added Tax (VAT), a type of indirect taxation in the UK, is 20%.','With reference to the data above and your knowledge of economics, analyse how a reduction in indirect taxation is likely to affect the standard of living in a country such as the UK.','Indirect taxes are charges on goods and services added to the price consumers pay [K]. UK VAT stands at 20% [Ap], so a reduction lowers the price of everything it applies to and every pound of income buys more [An]. That is a rise in real income and therefore in the standard of living, helping low-income households most because they spend a larger share of income on taxed goods [An]. Because consumers spend more once prices fall, UK firms sell more, raise output and take on workers [Ap/An], so incomes and employment rise too, spreading the improvement in living standards [An].'),
+f9:fq(L1,'Sugar tax on Coca-Cola and Pepsi',6,'The UK government has introduced an indirect tax on drinks that contain high levels of sugar. The tax should reduce the consumption of high sugar drinks. Some argue that brands like Coca-Cola and Pepsi have price inelastic demand because customers are loyal to these brands.','With reference to the data above and your knowledge of economics, analyse the impact of the introduction of an indirect tax on the consumption of Coca-Cola and Pepsi.','An indirect tax raises the cost of selling Coca-Cola and Pepsi, so the price paid by consumers rises [K]. Normally a higher price means fewer drinks are bought. However, demand for these brands may be price inelastic because customers are loyal [Ap], so the percentage fall in quantity demanded is smaller than the percentage rise in price, which means consumption falls only slightly [An]. Therefore the tax may do little to cut sugar consumption, leading to a large amount of tax revenue for the UK government [An].'),
+f10:fq(L2,'Define a fiscal surplus',2,'','What is meant by the term fiscal surplus?','A fiscal surplus is where the revenue a government raises, mainly through taxation [1], is greater than the amount it spends [1].'),
+f11:fq(L2,'Government borrowing and private investment',3,'A government’s fiscal deficit forces it to borrow heavily, pushing up interest rates across the economy.','Explain one way this could affect private sector investment.','Higher interest rates make it more expensive for businesses to borrow [1], so firms wanting loans for new investment face higher repayment costs [1], discouraging some from investing at all, so government borrowing reduces private sector investment (crowding out) [1].'),
+f12:fq(L2,'India: a deficit and economic growth',3,'India set a target for its fiscal deficit of 3.3% of its GDP for the year ending March 2019.','Explain one reason why the Indian Government’s fiscal deficit is likely to stimulate economic growth.','A deficit means the government spends more than it raises in tax [1], so India can fund public services and infrastructure worth up to 3.3% of GDP that tax revenue alone would not cover [1], and building roads, railways and power supply creates jobs and incomes that are spent again, raising demand and output [1].'),
+f13:fq(L2,'Estonia: fiscal policy to control inflation',6,'Estonia’s annual inflation rate increased to 4.4% in October 2018.','Analyse how the Estonian Government might use fiscal policy to control inflation.','Contractionary fiscal policy reduces demand to slow price rises [K]. With Estonian inflation at 4.4% [Ap], the government could raise income tax, leaving households with less disposable income [An], so they buy fewer goods and services, total demand falls and firms cannot raise prices without losing customers, easing demand-pull pressure [An]. Cutting government spending works too [Ap], because government spending is part of total demand, so spending less removes demand directly and slows price rises [An]. Raising interest rates is monetary policy and earns nothing here.'),
+f17:fq(L2,'Australia: fiscal policy to reduce unemployment',6,'In January 2018, Australia had an unemployment rate of 5.5%.','Analyse how the Australian government might reduce unemployment by using fiscal policy.','Expansionary fiscal policy is increasing government spending or cutting taxes to raise total demand [K]. With unemployment at 5.5% [Ap], the government could spend more on infrastructure or employ more teachers and nurses, which creates jobs directly [An]. Those workers spend their new incomes, so demand rises and private firms take on staff because the demand for labour is derived [An]. Cutting income tax works the same way [Ap], since households spend more, raising output and employment until unemployment falls below 5.5% [An].'),
+f15:fq(L2,'UAE: the impact of a fiscal surplus',6,'The UAE federal budget for 2023-26 forecasts revenues of Dh255.7 billion and expenditure of Dh252.3 billion, a surplus of Dh3.4 billion; more than 47% goes to social development and social benefits.','With reference to the data above and your knowledge of economics, analyse the impact of a fiscal surplus on a country such as the UAE.','A fiscal surplus means revenue is greater than spending [K]. The UAE forecasts revenue of Dh255.7bn against spending of Dh252.3bn, a surplus of Dh3.4bn [Ap], so it can fund the 47% allocated to social development without borrowing [Ap]. More spending on health and education makes workers healthier and more skilled, therefore productivity rises, leading to faster growth and higher living standards [An]. Not borrowing avoids debt interest, so more future revenue is free for public services [An].'),
+f14:fq(L2,'Australia: low unemployment and tax revenue',9,'In November 2022, the unemployment rate in Australia was 3.4%. The number of unemployed fell by 7,400 to 491,700. Employment increased by 64,000 to a new record of 13.77 million. Unemployment remains at a near 50-year low as the recovering Australian economy faces a labour shortage, caused by a lack of migration and fewer short-term visa holders.','With reference to the data above and your knowledge of economics, assess the possible benefits of low unemployment rates on tax revenues for a country such as Australia.','Paragraph 1: Low unemployment means more people are in work [K]. Employment rose by 64,000 to a record 13.77 million [Ap], so more workers pay income tax, which means direct tax revenue rises; workers also spend more, leading to more indirect tax revenue, so the government can reduce a deficit or spend more on services [An]. Paragraph 2: However, the benefit may be limited [Ev]. Unemployment is already at a near 50-year low of 3.4% with only 491,700 unemployed [Ap], so few extra workers are left to pay tax; a labour shortage may stop firms expanding, so profits and corporation tax may stop growing [An].'),
+f16:fq(L2,'UK: is the fiscal deficit a serious problem?',12,'The UK’s Office for Budget Responsibility expects a fiscal deficit of around £133 billion, equivalent to 4.3% of national income, in 2025-26. National debt is expected to reach around £2.9 trillion in 2025-26, equivalent to 94.3% of national income, and the government has set a fiscal target to bring the current budget into surplus by 2030.','With reference to the data above and your knowledge of economics, evaluate whether the UK’s current fiscal deficit is a serious problem for the economy.','Paragraph 1: A deficit must be financed by borrowing, adding to the national debt [K]. The deficit of £133bn (4.3% of national income) with debt near £2.9 trillion (94.3%) [Ap] adds to what must be repaid with interest, and borrowing can push up interest rates and crowd out private investment [An]. Paragraph 2: However, it must be judged against the government’s plans [Ev]: the target of a current budget surplus by 2030 [Ap] suggests a temporary, managed deficit, acceptable if growth keeps debt as a share of income under control [An]. Paragraph 3: Overall, it depends on whether the 2030 target is met without the debt ratio rising further [Ev]; if growth continues it is manageable, but if growth disappoints debt could rise from 94.3% [Ev].'),
+f18:fq(L3,'Opportunity cost of defence spending',3,'','Explain one opportunity cost of a government increasing spending on defence.','Opportunity cost is the next best alternative given up when a choice is made [1]. Money spent on defence cannot also be spent on services such as health care or education [1], so fewer hospitals or teachers can be funded, or taxes cannot be cut [1].'),
+f19:fq(L3,'UK: debt interest and public services',6,'In 2025-26 the UK government spent £130.3 billion on debt interest, which was 9.6% of total managed expenditure (£1,360.1 billion).','With reference to the data above and your knowledge of economics, analyse how high debt interest could affect government spending on public services such as health care and education.','Debt interest is money the government must pay on its national debt [K]. At £130.3 billion it takes 9.6% of all government spending [Ap], so less revenue is left for services, which means health and education budgets may be smaller, therefore there is an opportunity cost, leading to longer waiting lists or fewer teachers, as a result living standards may fall [An].'),
+f20:fq(L3,'UK: the impact of a persistent deficit',9,'The OBR forecasts that in 2026-27 the UK government will receive £1,316 billion in revenue and spend £1,449 billion, a fiscal deficit of £133 billion (4.2% of GDP). In 2025-26 the deficit was £134 billion (4.4% of GDP).','With reference to the data above and your knowledge of economics, assess the impact of a persistent fiscal deficit on the UK.','Paragraph 1: A deficit means the government must borrow the difference [K]. Spending £1,449bn against revenue of £1,316bn [Ap] means borrowing £133bn, so debt grows, more revenue goes on debt interest, leaving less for health and education [An]. Paragraph 2: However, it may not be serious [Ev]: the deficit is forecast to fall from 4.4% to 4.2% of GDP [Ap], so borrowing is not growing faster than the economy and may be affordable, especially if it funds spending that raises growth [An].')
+};
+Object.assign(Q,FQ);
+const qq=(from,t,m,ctx,q,model,tip)=>({t,m,from,ctx,q,ms:LV[m]+(tip?'\nExaminer tips (Save My Exams): '+tip:''),model});
+Object.assign(Q,{
+f17:qq('fiscal-policy','Australia: fiscal policy to reduce unemployment',6,'In January 2018, Australia had an unemployment rate of 5.5%.','Analyse how the Australian government might reduce unemployment by using fiscal policy.',FQ.f17.model,''),
+m1:qq('monetary-policy','Canada: inflation and interest rates',6,'In April 2023, the inflation rate in Canada fell to 5.2%. The Governor of the Bank of Canada, Tiff Macklem, said, “Interest rates may have to stay at 4.5% to ensure inflation declines to the Bank of Canada’s 2% target”.','With reference to the data above and your knowledge of economics, analyse the relationship between inflation and interest rates for a country such as Canada.','Interest rates are the cost of borrowing and the reward for saving, and central banks change them to influence the rate of inflation. [K] Canadian inflation was 5.2% in April 2023, well above the Bank of Canada’s 2% target, and Governor Tiff Macklem said rates might have to stay at 4.5% to bring it down. [Ap] Holding rates at 4.5% keeps borrowing expensive, so households and firms take out fewer loans and mortgages, while savers are rewarded for keeping money in the bank rather than spending it. [An] Total demand across the Canadian economy therefore stays lower than it would be at a lower rate, and with less pressure from demand, firms are less able to keep raising prices, so inflation should fall towards the 2% target. High rates also tend to raise the value of the Canadian dollar, [Ap] because savers abroad are attracted by the better return, and a stronger currency makes imports cheaper for Canadian consumers and firms, [An] which helps reduce cost-push inflation as well as demand-pull inflation.','One direction, fully developed, is enough. Basic statements such as “higher interest rates reduce inflation” stay in Level 1: build the chain from rate to borrowing and saving to demand to prices. No marks for evaluation.'),
+m2:qq('monetary-policy','Mexico: monetary policy and total output',12,'In December 2020, Mexico had its biggest fall in GDP for nearly 100 years. Its GDP fell by 9.3% compared to 2019. Inflation was at 3.3% and had exceeded its target rate of 3% in August and October 2020. Mexico’s central bank kept its interest rate at 4.25% in December 2020. This followed 11 reductions in interest rates and the central bank said it needed time to assess the country’s economic situation.','With reference to the data above and your knowledge of economics, evaluate the effectiveness of monetary policy in increasing total output in a country such as Mexico.','Monetary policy is the use of interest rates and the money supply to affect the level of economic activity, and expansionary monetary policy raises output by lowering interest rates. [K] Mexico’s central bank cut its rate through 11 successive reductions to 4.25% by December 2020, [Ap] at a time when GDP had fallen 9.3%, the biggest drop in nearly a century. [An] Cheaper borrowing encourages firms to take out loans to invest in machinery and premises, and households find mortgages and credit purchases more affordable. Those with existing loans also pay less each month, [Ap] which leaves them more disposable income to spend. [An] Both effects raise demand for Mexican goods and services, so firms increase output and total output recovers.\n\nHowever, cutting rates does not guarantee that anyone borrows or spends. [Ev] Demand also depends on confidence, and in a year when output collapsed by 9.3% firms are unlikely to invest however cheap credit becomes, [Ap] while households facing job insecurity save rather than spend. [An] Monetary policy also works with a long time lag, which is why the central bank held the rate at 4.25% and said it needed time to assess the situation. Inflation had already exceeded its 3% target, reaching 3.3%, so cutting rates further could push prices up rather than output. [An]\n\nOverall, the effectiveness of monetary policy in raising Mexican output depends on confidence and on how much room is left to act. [Ev] After 11 cuts there is little further scope to lower rates, and with inflation already above target the central bank was right to pause; monetary policy can make borrowing cheap but cannot make firms and households willing to borrow. Fiscal and supply-side policy would work alongside it more effectively than relying on interest rates alone. [Ev]','Use the pause at 4.25% as evidence that monetary policy has limits. Evaluate monetary policy itself before suggesting other policies: listing alternatives is not evaluation. The conclusion must judge what the outcome depends on, not restate both sides.'),
+s1:qq('supply-side-policies','Canada: education and training',12,'In March 2023, the unemployment rate in Canada stayed at 5% for the fourth consecutive month. There are one million job vacancies and the country is suffering from structural unemployment. A quarter of these job vacancies are for low skilled jobs. To address these skills shortages, the Canadian Government is launching several new education and training programmes. Skills for success: helping Canadians at all ability levels improve their foundation and transferable skills, such as digital skills. Financial support for adult learners: $815m over five years which covers up to 50% of training fees. Labour mobility improvements: $595m over six years to make it more affordable to travel to where the jobs are.','With reference to the data above and your knowledge of economics, evaluate the possible advantages of using education and training to reduce structural unemployment for a country such as Canada.','Education and training are supply-side policies that raise the productive potential of an economy by improving the skills of the workforce, and they are best suited to structural unemployment, where the problem is a mismatch of skills. [K] Canada has one million job vacancies alongside 5% unemployment held for four months, and a quarter of those vacancies are for low-skilled jobs. [Ap] The Skills for Success programme builds foundation and digital skills, while $815m covering up to half of training fees removes the cost barrier that stops many unemployed Canadians from retraining. [An] The $595m labour mobility fund tackles a different obstacle, [Ap] because a worker with the right skills may still be unemployed if the vacancy is in another city they cannot afford to move to. [An] Together these schemes raise employability and allow Canada to produce more from its existing labour force, supporting long-run economic growth. [An]\n\nHowever, these are expensive, slow-acting policies with no guarantee of success. [Ev] $815m over five years and $595m over six years is a very large commitment, [Ap] and training takes time to complete, so someone who needs an income immediately cannot wait for a course to finish. [An] Retraining also does nothing if unemployment is partly cyclical rather than structural, and employers may not hire someone without direct experience even once they are qualified. [Ev]\n\nOverall, whether education and training reduces Canada’s structural unemployment depends on how well matched the schemes are to the vacancies and to the barriers workers actually face. [Ev] Because the government is funding both the training and the cost of moving to where the jobs are, the design targets the two obstacles, skills and location; but success still depends on whether employers hire newly trained workers and how much of the 5% is structural. [Ev]','Give the disadvantages real development: examiners found them less thoroughly explored than the advantages. A conclusion is required and was often missing or a repeat of earlier points.'),
+c1:qq('government-controls','Clean Air Act: regulation and the environment',6,'The Clean Air Act (CAA) is an important regulation that sets standards for air quality in the US. The CAA regulates emissions from cars, trucks and buses.','With reference to the data above and your knowledge of economics, analyse how regulations can help to protect the environment in a country such as the US.','Regulations are rules made by a government to control how firms and individuals behave, and they protect the environment by setting a legal limit rather than relying on firms to act voluntarily. [K] The Clean Air Act sets air quality standards in the US and regulates the emissions produced by cars, trucks and buses, [Ap] so every vehicle sold must meet a maximum level of pollution. [An] Because manufacturers cannot sell a vehicle that fails the standard, they are forced to invest in cleaner engines and exhaust technology, so the pollution released by road transport falls. [An] The standards are also enforceable, [Ap] and because breaking them brings prosecution and fines that would cost far more than compliance, firms have a strong financial reason to obey. [An]',''),
+c2:qq('government-controls','Pollution permits: cutting carbon emissions',6,'A government introduces a tradeable pollution permit scheme, requiring factories to hold a permit for every tonne of carbon dioxide they emit.','With reference to the data above and your knowledge of economics, analyse how this scheme could encourage factories to reduce their carbon emissions.','A tradeable pollution permit scheme gives firms a legal limit on how much they can pollute, and firms that want to pollute more must buy additional permits from other firms. [K] Factories now have to hold a permit for every tonne of carbon dioxide they emit, [Ap] meaning any factory that wants to emit more than its allocated permits must pay to buy extra permits, adding a direct financial cost to emitting more carbon. [K] If the cost of buying additional permits is higher than the cost of switching to cleaner production methods, factories have a financial incentive to invest in cleaner technology instead. [An] Factories that succeed in cutting their emissions can then sell any unused permits to other firms, creating a further financial reward for reducing pollution. [An]','One thoroughly developed chain can earn full marks. Do not open by defining pollution permits in general: go straight to how this scheme changes factories’ incentives. No counter-argument and no conclusion.'),
+c3:qq('government-controls','Thames Water: fines and the environment',9,'In 2021, Thames Water was fined £2.3m after being found guilty of polluting a stream in 2016. The pollution killed more than 1,000 fish. The total amount in fines paid by Thames Water since 2017 was £24.4m for 9 separate cases of water pollution. In 2020, Thames Water made an operating profit of £513.4m.','With reference to the data above and your knowledge of economics, assess the effectiveness of using fines to protect the environment in a country such as the UK.','A fine is a financial penalty imposed on a firm that breaks environmental law, and it works by making pollution costly enough to deter it. [K] Thames Water was fined £2.3m in 2021 after polluting a stream and killing more than 1,000 fish, [Ap] so the external cost the firm imposed is turned into a private cost that it has to pay: the polluter pays principle. [An] The fine reduces profit and gives the firm a financial incentive to invest in preventing future pollution, and the publicity harms its reputation. [An]\n\nHowever, a fine only deters pollution if it is large enough to matter to the firm. [Ev] Thames Water made an operating profit of £513.4m in 2020, so a £2.3m fine is less than half of one per cent of a single year’s profit, [Ap] and the £24.4m paid across nine separate cases since 2017 has clearly not stopped the pollution. [An] Where preventing pollution costs more than the expected fine, a profit-maximising firm will simply pay the fine and carry on. The system is also slow: it took over five years to bring the 2016 incident to court. [An]','Use the data in both halves: £2.3m, £24.4m, 9 cases, £513.4m profit. The percentage (0.45%) is the strongest application available.'),
+c4:qq('government-controls','Colorado: pollution permits',9,'More than 125 million tonnes of poisonous gases pollute the US state of Colorado’s air every year. US Government records show that 46 million tonnes, or 36% of the total air pollution, comes from 119 large industrial polluters. These include 35 power stations. More than half the electricity in Colorado is still generated from burning coal despite 10 years of government efforts to encourage producers to switch to clean energy.','With reference to the data above and your knowledge of economics, assess the effectiveness of pollution permits in protecting the environment for a country such as the US.','Pollution permits give firms the legal right to release a set amount of polluting material, and the total number issued caps the pollution allowed. [K] In Colorado, 119 large industrial polluters including 35 power stations produce 46 million tonnes of air pollution a year, 36% of the total, [Ap] so a permit scheme aimed at those firms would target the pollution where most of it is created. Because a firm that pollutes less can sell its spare permits, [An] cutting emissions becomes a source of revenue, so power stations have a financial incentive to invest in cleaner technology, which ten years of encouragement has failed to produce. [An]\n\nHowever, permits are difficult to set at the right level. [Ev] If too many are issued, firms carry on much as before; if too few, power stations may argue they cannot generate enough electricity, [Ap] which matters in a state where more than half the electricity still comes from coal. [An] Enforcement is a further problem, because firms have an incentive to understate their pollution and monitoring 119 large polluters is expensive. [An]','Explain how permits work, especially trading spare permits: an answer that treats them as just another limit will not reach Level 3. Use Colorado’s figures in both halves.')
+});
+
+
+Object.assign(Q,{
+m3:qq('monetary-policy','UK: monetary policy to reduce inflation',6,'UK CPI inflation was 3.5% in September 2026; the Bank of England’s target is 2% and it expects around 5% by mid-2027. On 4 November 2026 it raised Bank Rate from 3.75% to 4%.','With reference to the data above and your knowledge of economics, analyse how monetary policy could be used to reduce inflation in the UK.','Monetary policy means a central bank changing the interest rate to influence demand. [K] UK inflation was 3.5% in September, above the 2% target, and the Bank of England raised Bank Rate from 3.75% to 4%, [Ap] so borrowing becomes more expensive for households and firms, which means mortgage payments rise and disposable income falls, therefore consumer spending and business investment fall, [An] leading to lower aggregate demand, and as a result firms find it harder to raise prices, so inflation falls towards 2%. [An]',''),
+m5:qq('monetary-policy','UAE: copying US interest rates',6,'The UAE copies the US Federal Reserve’s rate changes because the dirham is pegged to the dollar.','Analyse one disadvantage for the UAE of copying US interest rates.','The UAE’s economy may need different rates from the US. [K] The Fed’s rise led the UAE to raise its Base Rate from 3.65% to 3.90% on 17 September 2026. [Ap] If UAE demand is weak, dearer loans in Dubai cut spending and investment, which means growth slows, therefore unemployment may rise, leading to a worse outcome than the UAE needed. [An] The UAE cannot set its own rate while the dirham stays pegged.',''),
+m4:qq('monetary-policy','Turkey: raising interest rates to reduce inflation',9,'Turkey’s inflation peaked at 85% in October 2022 and was 67% in February 2024. On 21 March 2024 the central bank raised its policy rate by 500 basis points to 50%; since May 2023 it had made 3,650 basis points of rises. The lira lost 40% of its value against the dollar in the previous 12 months.','With reference to the data above and your knowledge of economics, assess the effectiveness of raising interest rates to reduce inflation in a country such as Turkey.','Higher interest rates can reduce inflation. [K] Turkey’s central bank raised its policy rate to 50% in March 2024 when inflation was 67%, [Ap] so borrowing becomes much dearer and saving more attractive, which means households spend less and firms invest less, therefore aggregate demand falls, leading to less pressure on prices, as inflation fell from its 85% peak in October 2022. [An]\n\nHowever, the policy may be slow and limited. [Ev] Inflation was still 67% in February 2024, even after 3,650 basis points of rises since May 2023, [Ap] so the effect takes time to work through, which means prices may keep rising for months. [Ev] The lira lost 40% against the dollar in 12 months, therefore imports cost more in lira, meaning cost-push inflation may continue whatever the interest rate. [Ev]',''),
+s2:qq('supply-side-policies','South Korea: deregulation and youth unemployment',9,'In May 2018, South Korea’s unemployment rate for people aged 15 to 29 increased to 11.6%. In several global competitiveness reports South Korea has recently been criticised for having too many rules and regulations. Experts have advised the South Korean Government to reduce some employment regulations for service sectors such as finance, transport and tourism in order to create more jobs.','With reference to the data above and your knowledge of economics, assess the likely impact of reducing employment regulations on unemployment in a country such as South Korea.','Deregulation is a supply-side policy that makes markets more competitive by removing rules and restrictions on firms. [K] South Korea has been criticised in global competitiveness reports for having too many rules, and experts have advised removing employment regulations in service sectors. [Ap] Regulations such as labour laws impose costs on firms, so cutting them lowers the cost of employing each worker, [An] which means a tourism or transport business can afford to take on staff, and youth unemployment of 11.6% should fall. Deregulating finance also lowers barriers to entry, [Ap] so new firms need employees, creating further jobs. [An]\n\nHowever, cheaper labour does not guarantee more jobs. [Ev] Firms may take the saving as extra profit, [Ap] so unemployment stays at 11.6%. [An] If deregulation reduces the minimum wage, fewer people are willing to work, so unemployment may rise. Regulations also protect workers, consumers and the environment, [An] so removing them may lower living standards.',''),
+s3:qq('supply-side-policies','UAE: cutting corporation tax to raise output',6,'From 1 June 2023 the UAE charges 0% on taxable income up to AED 375,000 and 9% above. Small business relief for firms with revenue up to AED 3 million runs to 31 December 2026.','Discuss whether a cut in corporation tax is an effective way to raise output in the UAE.','A lower tax leaves firms with more profit. [K] UAE firms already pay 0% on the first AED 375,000, so small firms keep more to buy machinery, which means productivity rises, therefore output rises. [Ap] Lower rates may also attract foreign firms to set up in the UAE, so more jobs and output are created. [An]\n\nHowever, firms may keep the extra profit rather than invest, and the government loses revenue for schools and roads. [Ev] It depends on business confidence; in the short run, infrastructure may raise output more.','')
+});
+const SRC={f13:'sme',f17:'sme',f16:'sme',m1:'sme',m2:'sme',s1:'sme',s2:'sme',c1:'sme',c2:'sme',c3:'sme',c4:'sme',f14:'teacher',f15:'teacher',f19:'teacher',f20:'teacher',m3:'teacher',m4:'teacher',m5:'teacher',s3:'teacher'};
+Q.s3.ck=[['K','Point 1 starts with a correct knowledge point'],['Ap','I used data from the extract (0%, 9%, AED 375,000)'],['An','Point 2 is a second, developed effect'],['Ev','I ended with a short judgement: “However… it depends on…”']];
+let sampler=null;
+
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svg=k=>'<svg viewBox="0 0 56 56" aria-hidden="true">'+ic[k]+'</svg>';
+const main=document.getElementById('main');
+const n=o=>o.id==='policies-homework'?HW.length:o.s.length+o.b.length+(o.q||[]).length+(o.x||[]).length+HW.filter(h=>h.sec===o.id).length;
+const tabs=document.getElementById('tabs');
+function drawTabs(){tabs.innerHTML=cur===HOME?'':'<button class="tab" data-tab="" aria-selected="false">⌂ Home</button><span class="crumb">'+esc(cur.tab||cur.h||'')+'</span>';}
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)location.hash=b.dataset.tab||'home';});
+
+const SPEC=[
+['2.1','Government and the economy',[
+ ['2.1.1','Macroeconomic objectives','macro',[['a','Economic growth','growth'],['b','Low and stable inflation','inflation'],['c','Low unemployment','unemployment'],['d','Current account surplus or balance','balance-of-payments'],['e','Protection of the environment','environment'],['f','Redistribution of income','redistribution']]],
+ ['2.1.2','Government policies','policies',[['a','Fiscal policy','fiscal-policy'],['b','Monetary policy','monetary-policy'],['c','Supply-side policy','supply-side-policies'],['d','Government controls','government-controls']]],
+ ['2.1.3','Relationships between objectives and policies','',[['a','Policy impacts and trade-offs','']]]]],
+['2.2','The global economy',[
+ ['2.2.1','Globalisation','',[['a','Definition of globalisation',''],['b','Reasons for globalisation',''],['c','Impacts of globalisation',''],['d','Multinational corporations and foreign direct investment','']]],
+ ['2.2.2','International trade','trade',[['a','Advantages and disadvantages of free trade','trade-free-trade'],['b','Reasons for protection','trade-reasons'],['c','Methods of protection','trade-methods'],['d','Modern trading blocs','trade-blocs'],['e','Role of the World Trade Organization','trade-wto'],['f','Trade patterns of developed and developing countries','trade-patterns']]],
+ ['2.2.3','Exchange rates','',[['a','Definition of exchange rates',''],['b','Factors affecting currency supply and demand',''],['c','Appreciation',''],['d','Depreciation','']]]]]];
+const SPECPDF='https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Economics/2017/Specification%20and%20SAMS/international-gcse-spec-9781446942789.pdf';
+function specView(){
+ const pt=(c,p)=>'<li>'+(p[2]?'<a href="#'+p[2]+'"><span class="spc">'+c+' ('+p[0]+')</span> '+esc(p[1])+' <small>Open →</small></a>':'<span class="spc">'+c+' ('+p[0]+')</span> '+esc(p[1])+' <small class="soon">Not in the hub yet</small>')+'</li>';
+ main.innerHTML='<h1>Specification</h1><p class="lead">Pearson Edexcel International GCSE Economics (4EC1). This year you study Section 2: Macroeconomics and the global economy, which is examined in Paper 2. Tap a spec point to open its lessons.</p>'+
+ '<section class="box"><h2>The exams <i>Both papers</i></h2><table class="spect"><tr><th>Paper 1</th><td>Microeconomics and business economics (4EC1/01)</td></tr><tr><th>Paper 2</th><td>Macroeconomics and the global economy (4EC1/02)</td></tr><tr><th>Length</th><td>1 hour 30 minutes each</td></tr><tr><th>Marks</th><td>80 marks each: four compulsory questions of 20 marks</td></tr><tr><th>Weighting</th><td>50% of the IGCSE each</td></tr><tr><th>Questions</th><td>Multiple choice, short answer, data response and longer 6, 9 and 12-mark answers</td></tr><tr><th>Calculator</th><td>Allowed</td></tr></table></section>'+
+ SPEC.map(([c,h,subs])=>'<section class="box"><h2>'+c+' '+esc(h)+' <i>Paper 2</i></h2>'+subs.map(([c2,h2,tab,pts])=>'<h3 class="qg">'+(tab?'<a href="#'+tab+'">'+c2+' '+esc(h2)+'</a>':c2+' '+esc(h2))+'</h3><ul class="specl">'+pts.map(p=>pt(c2,p)).join('')+'</ul>').join('')+'</section>').join('')+
+ '<a class="res" href="'+SPECPDF+'" target="_blank" rel="noopener"><b>Full specification (Pearson PDF) ↗</b><small>The official document with every detail you can be asked about</small></a>';
+ document.title='Specification · IGCSE Hub';
+}
+function home(){
+ if(cur===HOME){main.innerHTML='<h1>Year 11 IGCSE Economics</h1><p class="lead">Everything for the course in one place. Choose a section.</p><div class="tiles">'+T.filter(t=>!t.teacher).map(t=>'<button class="tile" data-tab="'+t.id+'">'+svg(t.k)+'<b>'+esc(t.tab)+'</b><span>'+esc(t.sp||'')+'</span></button>').join('')+'</div>';document.title='IGCSE Economics Hub';return;}
+ if(cur.kind==='spec')return specView();if(cur.kind==='cal')return calView();if(cur.kind==='ass')return assView();if(cur.kind==='mark')return markView();if(cur.kind==='sow')return sowView();
+ if(!cur.items.length){main.innerHTML='<h1>'+esc(cur.h)+'</h1><p class="lead">'+esc(cur.lead)+'</p><p class="empty">Nothing added yet. Lessons, booklet pages and exam practice will appear here.</p>';document.title=cur.h+' \u00b7 IGCSE Hub';return;}
+ main.innerHTML='<h1>'+esc(cur.h)+'</h1><p class="lead">'+esc(cur.lead)+'</p><div class="grid">'+
+ cur.items.map(o=>'<button class="obj" data-id="'+o.id+'">'+svg(o.k||o.id)+'<div>'+(o.sp?'<span class="spc">'+esc(o.sp)+'</span>':'')+'<b>'+esc(o.t)+'</b><span class="count'+(n(o)?'':' none')+'">'+(n(o)?n(o)+' resource'+(n(o)>1?'s':''):'Nothing added yet')+'</span></div></button>').join('')+'</div>';
+ document.title='IGCSE Economics Hub';
+}
+const BOOK={macro:'Macroeconomic worksheets booklet',gov:'Government policies worksheets booklet'};
+const slideRow=r=>r.deck?(r.f?'<a class="res" href="#view-'+r.deck+'-'+r.f+'-'+r.l+'"><b>'+esc(r.t)+'</b><small>'+(D[r.deck].doc?(r.f===r.l?'Page '+r.f:'Pages '+r.f+'–'+r.l):'Slides '+r.f+'–'+r.l)+' of the '+esc(D[r.deck].t)+'</small></a>':'<a class="res" href="#view-'+r.deck+'"><b>'+esc(D[r.deck].t)+'</b><small>'+D[r.deck].n+' slides · open in the hub</small></a>'):'<a class="res" href="'+esc(r.u)+'" target="_blank" rel="noopener"><b>'+esc(r.t)+' ↗</b><small>'+esc(r.n)+'</small></a>';
+const bookRow=r=>'<a class="res" href="#view-'+r.book+'-'+r.f+'-'+r.l+'"><b>'+esc(r.t)+'</b><small>'+(r.f===r.l?'Page '+r.f:'Pages '+r.f+'–'+r.l)+' · '+BOOK[r.book]+'</small></a>';
+const box=(a,h,tag,row,msg)=>'<section class="box"><h2>'+h+' <i>'+tag+'</i></h2>'+(a.length?a.map(row).join(''):'<p class="empty">'+msg+'</p>')+'</section>';
+
+/* ---------- homework (booklet pages) + scaffolds ---------- */
+const HW=[
+{sec:'fiscal-policy',s:'12-marker: UK fiscal deficit',l:'Fiscal policy homework',p:18,task:'12-mark Evaluate: is the UK\u2019s fiscal deficit a serious problem for the economy? Plan and write it on booklet page 18.',sc:{deck:'fiscal2',f:36,l:36}},
+{sec:'monetary-policy',s:'12-marker: UK interest rates',l:'Monetary policy homework',p:36,task:'12-mark Evaluate: is raising interest rates the best way for the UK to deal with rising inflation? Plan and write it on booklet page 36.',sc:{deck:'monetary2',f:42,l:42}},
+{sec:'supply-side-policies',s:'12-marker: Canada education and training',l:'Supply-side policy homework',p:42,task:'12-mark Evaluate: Canada. Evaluate the possible advantages of education and training to reduce structural unemployment. Booklet page 42.',sc:{deck:'exam',f:14,l:15}},
+{sec:'government-controls',s:'9-marker: Western Australia regulation',l:'Government controls homework',p:54,task:'9-mark Assess: Western Australia. Assess the likely effectiveness of regulation to protect the environment. Booklet page 54.',sc:{deck:'fiscal2',f:28,l:28}}
+];
+const SECN={'fiscal-policy':'Fiscal policy','monetary-policy':'Monetary policy','supply-side-policies':'Supply-side policies','government-controls':'Government controls'};
+const hwRow=(h,i)=>'<div class="hwrow"><div class="hwt"><b>'+esc(h.l)+' · booklet page '+h.p+'</b><p>'+esc(h.task)+'</p></div><div class="go"><a class="btn o sm" href="#view-gov-'+h.p+'-'+h.p+'">Open page '+h.p+'</a>'+(h.sc.deck?'<a class="btn ghost sm" href="#view-'+h.sc.deck+'-'+h.sc.f+'-'+h.sc.l+'">Scaffold</a>':'<button class="btn ghost sm" data-sct="'+i+'">Scaffold</button>')+'</div>'+(h.sc.txt?'<div class="sctxt" id="sct'+i+'" hidden>'+esc(h.sc.txt).replace(/\n/g,'<br>')+'</div>':'')+'</div>';
+function hwBox(ids,all){const rows=HW.map((h,i)=>[h,i]).filter(([h])=>all||ids.includes(h.sec));if(!rows.length)return '';let last='';
+ return '<section class="box practice"><h2>Homework <i>One longer question</i></h2><p class="read" style="margin-top:0">Write your answer on the booklet page. Stuck? Open the scaffold for a writing frame.</p>'+rows.map(([h,i])=>{const g=all&&SECN[h.sec]!==last?'<h3 class="qg">'+esc(last=SECN[h.sec])+'</h3>':'';return g+hwRow(h,i);}).join('')+'</section>';}
+function detail(o){
+ main.innerHTML='<button class="back" id="back">← All '+esc(cur.h.toLowerCase())+'</button><div class="head">'+svg(o.k||o.id)+'<div>'+(o.sp?'<span class="spc">'+esc(o.sp)+' \u00b7 '+esc(o.st||'')+'</span>':'')+'<h1>'+esc(o.t)+'</h1></div></div><p class="def">'+esc(o.d)+'</p><div class="cols">'+
+ (o.id==='policies-homework'?'':box(o.s,'Slides','Lessons',slideRow,o.id==='government-controls'?'The slides are being rebuilt to match the booklet.':'No slides yet.')+box(o.b,'Booklet pages','Worksheets',bookRow,'No booklet pages for this section.'))+
+ hwBox([o.id],o.id==='policies-homework')+(o.id==='policies-homework'?'':o.id==='policy-exam-practice'?'':'<section class="box practice"><h2>Exam practice <i>Timed, self-marked</i></h2>'+(o.x||[]).map(slideRow).join('')+((o.q||[]).length?o.q.map((k,i)=>'<div class="qcard"><div>'+(SRC[k]?'<span class="src src-'+SRC[k]+'">'+(SRC[k]==='sme'?'Save My Exams':'Teacher-written')+'</span>':'')+'<b>'+esc(Q[k].t)+'</b><small>'+Q[k].m+' marks · '+(MINS[Q[k].m]||Q[k].m)+' minutes · timed, then self-mark</small></div><button class="btn o" data-q="'+k+'">Answer</button></div>').join(''):'<p class="empty">No self-marking questions added yet.</p>')+'</section>')+
+ '</div>';
+ document.getElementById('back').onclick=()=>{location.hash=cur.id;};
+ document.title=o.t+' · IGCSE Hub';
+ window.scrollTo(0,0);
+}
+let vIdx=0,vKey=null;
+function viewer(id){
+ let title,pages,sub,back=null,doc=false,pack='';
+ const m=id.match(/^(macro|gov)-(\d+)-(\d+)$/);
+ if(m){const f=+m[2],l=+m[3];pages=[];for(let p=f;p<=l;p++)pages.push({i:p-f,lab:'Page '+p});pack='p/'+m[1]+'-'+f+'-'+l+'.json';
+  for(const t of T)for(const o of t.items)for(const r of o.b)if(r.book===m[1]&&r.f===f&&r.l===l){title=o.t+': '+r.t;back=o.id;cur=t;}
+  title=title||BOOK[m[1]];sub=BOOK[m[1]];}
+ else{const dm=id.match(/^([a-z0-9]+)(?:-(\d+)-(\d+))?$/),k=dm&&dm[1];if(!k||!D[k])return false;const d=D[k],f=dm[2]?+dm[2]:1,l=dm[3]?+dm[3]:d.n,lab=d.doc?'Page ':'Slide ';
+  pages=[];for(let p=f;p<=l&&p<=d.n;p++)pages.push({i:p-1,lab:lab+p});pack='p/'+k+'.json';title=d.t;sub=d.doc?d.t:(dm[2]?'Slides '+f+'–'+l+' of '+d.n:d.n+' slides');doc=!!d.doc;
+  for(const t of T)for(const o of t.items)for(const r of o.s.concat(o.x||[]))if(r.deck===k&&(!dm[2]||(r.f===f&&r.l===l))){back=o.id;cur=t;if(r.t)title=r.t;}}
+ drawTabs();vKey=id;vIdx=0;
+ main.innerHTML='<button class="back" id="back">← Back</button><h1 class="vt">'+esc(title)+'</h1><p class="lead">'+esc(sub)+'</p>'+
+ '<div class="strip" id="strip" tabindex="0" aria-label="Pages">'+pages.map((p,j)=>'<figure class="pg'+(m||doc?' book':'')+'"><img alt="'+esc(p.lab)+'"></figure>').join('')+'</div>'+
+ '<p class="read" id="vload">Loading\u2026</p><div class="vbar"><button class="btn ghost" id="vp">← Previous</button><span id="vc" class="vc"></span><button class="btn" id="vn">Next →</button></div>';
+ const st=document.getElementById('strip'),vc=document.getElementById('vc'),labs=pages.map(p=>p.lab);
+ const go=k=>{vIdx=Math.max(0,Math.min(pages.length-1,k));st.children[vIdx].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});};
+ const upd=()=>{const i=Math.round(st.scrollLeft/st.clientWidth);vIdx=Math.max(0,Math.min(pages.length-1,i));vc.textContent=labs[vIdx]+' · '+(vIdx+1)+' of '+pages.length;document.getElementById('vp').disabled=vIdx===0;document.getElementById('vn').disabled=vIdx===pages.length-1;};
+ st.addEventListener('scroll',()=>{clearTimeout(st._t);st._t=setTimeout(upd,60);});
+ document.getElementById('vp').onclick=()=>go(vIdx-1);document.getElementById('vn').onclick=()=>go(vIdx+1);
+ st.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(vIdx+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(vIdx-1);}});
+ document.getElementById('back').onclick=()=>{location.hash=back||cur.id;};
+ fetch(pack).then(r=>{if(!r.ok)throw 0;return r.json();}).then(arr=>{if(vKey!==id)return;st.querySelectorAll('img').forEach((im,j)=>{const v=arr[pages[j].i];if(typeof v==='string')im.src='data:image/jpeg;base64,'+v;});document.getElementById('vload').remove();}).catch(()=>{const e=document.getElementById('vload');if(e){e.className='err';e.textContent='These pages could not load. Check your connection and try again.';}});
+ upd();document.title=title+' · IGCSE Hub';window.scrollTo(0,0);
+ return true;
+}
+let tId=0,tTot=0,tLeft=0,tRun=false,tStarted=0,startTimer=()=>{};
+let strokes=[],mode='pen',typing=false,penSeen=false,cv=null,cx=null,ro=null;
+function padRedraw(){
+ const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;
+ cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);cx.setTransform(d,0,0,d,0,0);cx.lineCap='round';cx.lineJoin='round';
+ for(const s of strokes){cx.globalCompositeOperation=s.e?'destination-out':'source-over';cx.strokeStyle='#1b2a33';cx.lineWidth=s.e?24:2.6;cx.beginPath();s.p.forEach((p,j)=>j?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));if(s.p.length===1)cx.lineTo(s.p[0][0]+.1,s.p[0][1]);cx.stroke();}
+ cx.globalCompositeOperation='source-over';
+}
+function bindPad(){
+ cv=document.getElementById('cv');cx=cv.getContext('2d');let s=null;
+ const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};
+ cv.addEventListener('pointerdown',e=>{if(e.pointerType==='pen'&&!penSeen){penSeen=true;document.getElementById('pad').style.touchAction='pan-y';}if(penSeen&&e.pointerType==='touch')return;e.preventDefault();startTimer();cv.setPointerCapture(e.pointerId);s={e:mode==='erase',p:[pt(e)]};strokes.push(s);padRedraw();});
+ cv.addEventListener('pointermove',e=>{if(!s)return;const p=pt(e),q=s.p[s.p.length-1];s.p.push(p);cx.globalCompositeOperation=s.e?'destination-out':'source-over';cx.strokeStyle='#1b2a33';cx.lineWidth=s.e?24:2.6;cx.beginPath();cx.moveTo(q[0],q[1]);cx.lineTo(p[0],p[1]);cx.stroke();cx.globalCompositeOperation='source-over';});
+ const end=()=>{s=null;};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+ if(ro)ro.disconnect();ro=new ResizeObserver(padRedraw);ro.observe(cv);
+}
+const inked=()=>strokes.some(s=>!s.e);
+function snap(){return new Promise(res=>{const o=document.createElement('canvas');o.width=cv.width;o.height=cv.height;const c=o.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,o.width,o.height);c.drawImage(cv,0,0);o.toBlob(res,'image/png');});}
+const CK={
+6:[['K','I started with a correct knowledge point (a definition or key idea)'],['Ap','I used data from the extract (quoted figures, named the country)'],['An','I wrote ONE developed chain with at least 5 connectives (so, which means, therefore, leading to, as a result)'],['An','My chain ends by answering the question'],['','I did not waste time on a conclusion (not needed for 6 marks)']],
+9:[['K','Paragraph 1 starts with a correct knowledge point'],['Ap','Paragraph 1 uses data from the extract'],['An','Paragraph 1 has a developed chain with at least 4 connectives'],['Ev','Paragraph 2 starts with “However” and gives the other side or a limit'],['Ap','Paragraph 2 also uses data from the extract'],['An','Paragraph 2 has at least 3 connectives']],
+12:[['K','Paragraph 1 starts with a correct knowledge point'],['Ap','Paragraph 1 uses data from the extract'],['An','Paragraph 1 has a developed chain with at least 4 connectives'],['Ev','Paragraph 2 starts with “However” and gives the other side'],['Ap','Paragraph 2 also uses data from the extract'],['An','Paragraph 2 has at least 3 connectives'],['Ev','Paragraph 3 gives an overall judgement: “Overall… it depends on…”'],['Ev','My conclusion considers the short term and the long term']]
+};
+const QCK={f13:['An','I used FISCAL policy (raising taxes or cutting government spending), not interest rates'],f14:['An','I explained why tax revenue rises (income tax and/or VAT/indirect tax)'],f16:['Ev','I judged whether the deficit is SERIOUS, weighing debt and interest against the 2030 target']};
+const BANDS={6:[[1,2,'Level 1: knowledge only, little use of the data'],[3,4,'Level 2: some data, a partly developed chain'],[5,6,'Level 3: data used accurately, one well-developed chain']],
+9:[[1,3,'Level 1: mostly knowledge, little data or evaluation'],[4,6,'Level 2: data used, chains partly developed, evaluation asserted'],[7,9,'Level 3: data throughout, developed chains, reasoned evaluation']],
+12:[[1,4,'Level 1: knowledge, little data'],[5,8,'Level 2: data used, partly developed chains, some evaluation (max 8 with no conclusion)'],[9,12,'Level 3: data throughout, developed chains on both sides, supported conclusion']]};
+const tagHtml=t=>esc(t).replace(/\[(K|Ap|AP|An|AN|Ev|EV|Ap\/An|1)\]/g,(m0,g)=>g==='1'?'<b class="mk1">[1]</b>':'<span class="tg tg-'+g.split('/')[0].toLowerCase()+'">'+g+'</span>');
+let pSaved={};try{pSaved=JSON.parse(localStorage.getItem('hub-self')||'{}')}catch(e){}
+function practice(k){
+ const x=Q[k];strokes=[];mode='pen';typing=false;startData();
+ const ck=(x.ck||CK[x.m]||[]).concat(QCK[k]?[QCK[k]]:[]),last=pSaved[k];
+ main.innerHTML='<button class="back" id="back">← Back</button><h1>'+esc(x.t)+'</h1><p class="lead">'+x.m+' marks · '+(MINS[x.m]||x.m)+' minutes. Read the extract, write your answer, then check it against the mark scheme.'+(last?' Last time you gave yourself '+last.mk+'/'+x.m+'.':'')+'</p>'+
+ (x.ctx?'<section class="extract"><h2>Extract</h2><p>'+esc(x.ctx)+'</p></section>':'')+'<p class="qtext">'+esc(x.q)+' <span class="mks">('+x.m+' marks)</span></p>'+
+ '<div class="tmr" id="tmr"><div><span class="tlab">Time</span><span id="tm" class="tm"></span></div><button class="btn o" id="tGo">Start timer</button><button class="btn ghost" id="tRe">Reset</button></div>'+
+ '<div class="tools"><button class="btn on" id="tPen">Pen</button><button class="btn" id="tErase">Eraser</button><button class="btn ghost" id="tUndo">Undo</button><button class="btn ghost" id="tClear">Clear</button><button class="btn ghost" id="tType">Type instead</button></div>'+
+ '<div class="pad'+(x.m>=9?' xl':x.m>=6?' lg':'')+'" id="pad"><canvas id="cv"></canvas></div><textarea id="ta" hidden placeholder="Type your answer here"></textarea>'+
+ '<div class="go"><button class="btn o" id="done">I’ve finished: check my answer</button></div><div id="out"></div>';
+ const $=id=>document.getElementById(id),pen=$('tPen'),er=$('tErase');
+ $('back').onclick=()=>{location.hash=x.from;};
+ pen.onclick=()=>{mode='pen';pen.classList.add('on');er.classList.remove('on');};
+ er.onclick=()=>{mode='erase';er.classList.add('on');pen.classList.remove('on');};
+ $('tUndo').onclick=()=>{strokes.pop();redraw2();};
+ $('tClear').onclick=()=>{strokes=[];redraw2();};
+ $('tType').onclick=()=>{typing=!typing;$('pad').hidden=typing;$('ta').hidden=!typing;$('tType').textContent=typing?'Write instead':'Type instead';['tPen','tErase','tUndo','tClear'].forEach(i=>$(i).hidden=typing);if(!typing)redraw2();};
+ $('ta').addEventListener('input',()=>startTimer());
+ clearInterval(tId);tTot=(MINS[x.m]||x.m)*60;tLeft=tTot;tRun=false;
+ const tm=$('tm'),tGo=$('tGo'),box=$('tmr');
+ const fmt=v=>{const a=Math.abs(v);return (v<0?'+':'')+Math.floor(a/60)+':'+String(a%60).padStart(2,'0');};
+ const paint=()=>{tm.textContent=tLeft===0?'Time’s up':fmt(tLeft);box.classList.toggle('low',tLeft<=60&&tLeft>0);box.classList.toggle('over',tLeft<=0);};
+ const go=()=>{if(tRun){clearInterval(tId);tRun=false;tGo.textContent='Resume';}else{tId=setInterval(()=>{tLeft--;paint();},1000);tRun=true;tGo.textContent='Pause';}};
+ tGo.onclick=go;$('tRe').onclick=()=>{clearInterval(tId);tRun=false;tLeft=tTot;tGo.textContent='Start timer';paint();};
+ startTimer=()=>{if(!tRun&&tLeft===tTot)go();};paint();
+ $('done').onclick=()=>{
+  const txt=$('ta').value.trim();if(typing?!txt:!inked()){$('out').innerHTML='<p class="err">Write your answer first.</p>';return;}
+  if(tRun){clearInterval(tId);tRun=false;tGo.textContent='Resume';}
+  const used=tTot-tLeft,uf=Math.floor(used/60)+' min '+(used%60)+' s';
+  $('done').hidden=true;
+  $('out').innerHTML='<section class="result">'+(used>0?'<p class="read">Time taken: '+uf+' (aim: '+Math.round(tTot/60)+' min)'+(used>tTot?' · over time':'')+'</p>':'')+
+  '<h2 class="sub2">1. Read the model answer</h2><div class="model">'+tagHtml(x.model)+'</div><p class="keyl"><span class="tg tg-k">K</span> Knowledge <span class="tg tg-ap">Ap</span> Application <span class="tg tg-an">An</span> Analysis <span class="tg tg-ev">Ev</span> Evaluation</p>'+
+  '<h2 class="sub2">2. Tick what YOUR answer does</h2><ul class="cklist">'+ck.map((c,i)=>'<li><label><input type="checkbox" data-ck="'+i+'">'+(c[0]?'<span class="tg tg-'+c[0].toLowerCase()+'">'+c[0]+'</span>':'')+'<span>'+esc(c[1])+'</span></label></li>').join('')+'</ul>'+
+  '<h2 class="sub2">3. Give yourself a mark</h2><div class="bands">'+(BANDS[x.m]||[]).map(b=>'<p><b>'+b[0]+'–'+b[1]+'</b> '+esc(b[2])+'</p>').join('')+'</div>'+
+  '<p class="read" id="sug"></p><div class="mkrow">'+Array.from({length:x.m+1},(_,i)=>'<button class="mkb" data-mk="'+i+'">'+i+'</button>').join('')+'</div><div id="fin"></div>'+
+  '</section>';
+  const boxes=[...document.querySelectorAll('[data-ck]')],sug=$('sug');
+  const suggest=()=>{const n=boxes.filter(b=>b.checked).length;let v=Math.round(n/boxes.length*x.m);if(x.m===12&&!boxes.slice(6,8).some(b=>b.checked))v=Math.min(v,8);sug.textContent=n?'Your ticks suggest about '+v+'/'+x.m+'. Use the levels above to decide.':'';return v;};
+  boxes.forEach(b=>b.onchange=suggest);
+  document.querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>{
+   document.querySelectorAll('[data-mk]').forEach(o=>o.classList.toggle('on',o===b));
+   const mk=+b.dataset.mk,miss=ck.filter((c,i)=>!boxes[i].checked),band=(BANDS[x.m]||[]).find(r=>mk>=r[0]&&mk<=r[1]);
+   pSaved[k]={mk,at:Date.now()};try{localStorage.setItem('hub-self',JSON.stringify(pSaved))}catch(e){}
+   $('fin').innerHTML='<div class="selfres"><div class="score">'+mk+' / '+x.m+'</div><p>'+(band?esc(band[2].split(':')[0]):'')+'</p>'+(miss.length?'<h3>Next time, make sure:</h3><ul>'+miss.slice(0,2).map(c=>'<li>'+esc(c[1])+'</li>').join('')+'</ul>':'<p>You ticked everything. Check the model answer for anything you could make sharper.</p>')+'<div class="go"><button class="btn ghost" id="again">Try again</button></div></div>';
+   $('again').onclick=()=>practice(k);});
+  $('out').scrollIntoView({behavior:'smooth',block:'start'});
+ };
+ bindPad();window.scrollTo(0,0);document.title=x.t+' · IGCSE Hub';
+}
+function redraw2(){if(cv)padRedraw();}
+async function mark(x){
+ const out=document.getElementById('aiout'),b=document.getElementById('ai'),txt=document.getElementById('ta').value.trim();
+ b.disabled=true;b.textContent='Marking…';
+ const prompt='You are an experienced Edexcel IGCSE Economics examiner marking a Year 11 practice answer. Mark accurately against the mark scheme.\n\nQUESTION ('+x.m+' marks)\n'+(x.ctx?'Extract: '+x.ctx+'\n':'')+x.q+'\n\nMARK SCHEME\n'+x.ms+'\n\nMODEL ANSWER\n'+x.model+'\n\nSTUDENT ANSWER\n'+(typing?txt:'Handwritten, in the attached image. Transcribe it first.')+'\n\nReply with JSON only: {"read":"answer as read","mark":0,"hits":["points earned, tagged (K)/(Ap)/(An)/(Ev)"],"missing":["what would earn missing marks"],"next":"one improvement"}';
+ try{const opts={modelTier:'default'};if(!typing)opts.images=[await snap()];const r=await sampler(prompt,opts);const j=JSON.parse((r.text||'').match(/\{[\s\S]*\}/)[0]);
+  const li=a=>Array.isArray(a)&&a.length?'<ul>'+a.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'<p>None.</p>';
+  out.innerHTML='<div class="selfres"><div class="score">'+Math.max(0,Math.min(x.m,parseInt(j.mark,10)||0))+' / '+x.m+'</div><p class="read">Claude’s mark (teacher view)</p><h3>What Claude read</h3><p class="read">'+esc(j.read||'')+'</p><h3>Earned</h3>'+li(j.hits)+'<h3>Missing</h3>'+li(j.missing)+'<h3>Next time</h3><p>'+esc(j.next||'')+'</p></div>';}
+ catch(e){out.innerHTML='<p class="err">Claude couldn’t mark this one. Try again.</p>';}
+ b.disabled=false;b.textContent='Mark again with Claude';
+}
+main.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)location.hash='practice-'+b.dataset.q;});
+
+/* ---------- shared dates: calendar and assessments ---------- */
+let db=null,canEdit=false,dbState='wait',EV=[],AS=[],SW=[],subbed=false,calM=null;
+const TYPES={lesson:'Lesson',hw:'Homework due',hol:'Holiday',event:'School event',other:'Other'};
+const AKINDS={mock:'Mock exam',test:'End-of-unit test',hw:'Assessed homework',other:'Other'};
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const okDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(String(v||''));
+const nice=v=>{if(!okDate(v))return '';const d=new Date(v+'T12:00:00');return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});};
+const until=v=>{const d=Math.round((new Date(v+'T12:00:00')-new Date(iso(new Date())+'T12:00:00'))/864e5);return d===0?'Today':d===1?'Tomorrow':d>1?'In '+d+' days':d===-1?'Yesterday':-d+' days ago';};
+const rows=snap=>snap.docs.map(d=>Object.assign({id:d.id},d.data())).filter(r=>okDate(r.date)).sort((a,b)=>a.date<b.date?-1:1);
+const STATIC={"events": [{"id": "eid-adha", "date": "2027-05-17", "end": "2027-05-18", "title": "Eid Al Adha: no school (per the long-term plan)", "type": "hol"}, {"id": "eid-fitr", "date": "2027-03-08", "end": "2027-03-12", "title": "Eid Al Fitr holiday (expected, moon sighting)", "type": "hol"}, {"id": "half-term-oct", "date": "2026-10-12", "end": "2026-10-16", "title": "October half term", "type": "hol"}, {"id": "induction", "date": "2026-09-01", "end": "", "title": "New student induction (Secondary)", "type": "event"}, {"id": "mock-week", "date": "2027-01-18", "end": "2027-01-29", "title": "Year 11 January mocks (Mocks 1.1 to 2.1)", "type": "event"}, {"id": "national-day", "date": "2026-12-02", "end": "2026-12-04", "title": "UAE National Day (Eid Al Etihad): no school", "type": "hol"}, {"id": "oct-mocks-2", "date": "2026-10-19", "end": "2026-10-23", "title": "Mocks (continued)", "type": "event"}, {"id": "ptc-feb", "date": "2027-02-22", "end": "", "title": "Parent-teacher conference (PTC)", "type": "event"}, {"id": "ptc-nov", "date": "2026-11-16", "end": "", "title": "Parent-teacher conference (PTC)", "type": "event"}, {"id": "ramadan", "date": "2027-02-08", "end": "", "title": "Ramadan begins (expected): shorter school day", "type": "event"}, {"id": "rp1-close", "date": "2026-11-09", "end": "", "title": "RP1 closes", "type": "event"}, {"id": "rp1-open", "date": "2026-10-26", "end": "", "title": "RP1 opens", "type": "event"}, {"id": "rp2-close", "date": "2027-02-15", "end": "", "title": "RP2 closes", "type": "event"}, {"id": "spring-break", "date": "2027-04-05", "end": "2027-04-09", "title": "Spring break", "type": "hol"}, {"id": "t1-end", "date": "2026-12-11", "end": "", "title": "Term 1 ends", "type": "event"}, {"id": "t1-start", "date": "2026-09-02", "end": "", "title": "Term 1 starts (all students)", "type": "event"}, {"id": "t2-end", "date": "2027-04-02", "end": "", "title": "Term 2 ends", "type": "event"}, {"id": "t2-start", "date": "2027-01-04", "end": "", "title": "Term 2 starts", "type": "event"}, {"id": "t3-end", "date": "2027-07-02", "end": "", "title": "Term 3 ends: last day of the year", "type": "event"}, {"id": "t3-start", "date": "2027-04-12", "end": "", "title": "Term 3 starts", "type": "event"}, {"id": "w02", "date": "2026-09-07", "end": "2026-09-11", "title": "2.1.1 (a) Economic growth · 12-markers", "type": "lesson"}, {"id": "w03", "date": "2026-09-14", "end": "2026-09-18", "title": "2.1.1 (a) Economic growth · (b) Inflation", "type": "lesson"}, {"id": "w04", "date": "2026-09-21", "end": "2026-09-25", "title": "2.1.1 (b) Inflation", "type": "lesson"}, {"id": "w05", "date": "2026-09-28", "end": "2026-10-02", "title": "2.1.1 (c) Unemployment", "type": "lesson"}, {"id": "w08", "date": "2026-10-26", "end": "2026-10-30", "title": "2.1.1 (d) Current account", "type": "lesson"}, {"id": "w09", "date": "2026-11-02", "end": "2026-11-06", "title": "2.1.1 (e) Protection of the environment", "type": "lesson"}, {"id": "w10", "date": "2026-11-09", "end": "2026-11-13", "title": "2.1.1 (f) Redistribution of income", "type": "lesson"}, {"id": "w11", "date": "2026-11-16", "end": "2026-11-20", "title": "2.1.2 (a) Fiscal policy", "type": "lesson"}, {"id": "w12", "date": "2026-11-23", "end": "2026-11-27", "title": "2.1.2 (b) Monetary policy", "type": "lesson"}, {"id": "w13", "date": "2026-11-30", "end": "2026-12-01", "title": "2.1.2 (c) Supply-side policy", "type": "lesson"}, {"id": "w14", "date": "2026-12-07", "end": "2026-12-11", "title": "Exam practice (buffer week)", "type": "lesson"}, {"id": "w15", "date": "2027-01-04", "end": "2027-01-08", "title": "2.1.2 (d) Government controls", "type": "lesson"}, {"id": "w16", "date": "2027-01-11", "end": "2027-01-15", "title": "Exam practice", "type": "lesson"}, {"id": "w19", "date": "2027-02-01", "end": "2027-02-05", "title": "2.2.2 International trade (a)–(c)", "type": "lesson"}, {"id": "w20", "date": "2027-02-08", "end": "2027-02-12", "title": "2.2.2 International trade (d)–(f)", "type": "lesson"}, {"id": "w21", "date": "2027-02-15", "end": "2027-02-19", "title": "Mock feedback: Paper 1, Paper 2, feed-forward", "type": "lesson"}, {"id": "w22", "date": "2027-02-22", "end": "2027-02-26", "title": "2.2.3 Exchange rates (a)–(b)", "type": "lesson"}, {"id": "w23", "date": "2027-03-01", "end": "2027-03-05", "title": "2.2.3 Exchange rates (c)–(d) · revision", "type": "lesson"}, {"id": "w24", "date": "2027-03-08", "end": "2027-03-12", "title": "Paper 1 walk-through", "type": "lesson"}, {"id": "w25", "date": "2027-03-15", "end": "2027-03-19", "title": "Paper 2 walk-through", "type": "lesson"}, {"id": "w26", "date": "2027-03-22", "end": "2027-03-26", "title": "Paper 1 walk-through", "type": "lesson"}, {"id": "w27", "date": "2027-03-29", "end": "2027-04-02", "title": "Paper 2 walk-through", "type": "lesson"}, {"id": "w29", "date": "2027-04-12", "end": "2027-04-16", "title": "Paper 1 walk-through", "type": "lesson"}, {"id": "w30", "date": "2027-04-19", "end": "2027-04-23", "title": "Paper 2 walk-through", "type": "lesson"}, {"id": "w31", "date": "2027-04-26", "end": "2027-04-30", "title": "Paper 1 walk-through", "type": "lesson"}, {"id": "w32", "date": "2027-05-03", "end": "2027-05-07", "title": "Paper 2 walk-through", "type": "lesson"}, {"id": "winter-break", "date": "2026-12-14", "end": "2027-01-01", "title": "Winter break", "type": "hol"}], "assessments": [{"id": "oct-mocks", "date": "2026-10-07", "kind": "mock", "title": "October mocks", "topic": "2.1.1 (a) to (c): growth, inflation, unemployment", "notes": "Mocks on 7 October, continuing the week beginning 19 October."}, {"id": "paper1", "date": "2027-05-13", "kind": "other", "title": "IGCSE Paper 1 (4EC1 01): Microeconomics and Business Economics", "topic": "Thursday 13 May, afternoon, 1h 30m", "notes": "The real exam."}, {"id": "paper2", "date": "2027-05-25", "kind": "other", "title": "IGCSE Paper 2 (4EC1 02): Macroeconomics and the Global Economy", "topic": "Tuesday 25 May, afternoon, 1h 30m", "notes": "The real exam."}, {"id": "pop-quiz", "date": "2026-08-31", "kind": "test", "title": "Pop quiz (week 1)", "topic": "Week beginning 31 August", "notes": ""}, {"id": "y11-mocks-jan27", "date": "2027-01-18", "kind": "mock", "title": "Year 11 January mocks", "topic": "Mocks 1.1 to 2.1 (weeks 17 and 18)", "notes": "Weeks beginning 18 and 25 January. Your exact Economics paper times will be added here."}], "sow": [{"id": "ltp-2026-27", "notes": "Every week’s topic is on the Calendar tab. Term 1: 2.1.1 macro objectives, then 2.1.2 fiscal, monetary and supply-side policy. Term 2: 2.1.2 (d) government controls, January mocks, 2.2.2 international trade, 2.2.3 exchange rates, then paper walk-throughs. IGCSE exams: Paper 1 on 13 May, Paper 2 on 25 May.", "term": "Whole year", "title": "Year 11 Edexcel IGCSE Economics Long Term Plan 2026-27", "url": ""}]};
+function startData(){
+ if(subbed)return;subbed=true;
+ const t=setTimeout(()=>{if(dbState==='wait'){dbState='slow';redraw();}},10000);
+ if(!(window.claude&&claude.use)){clearTimeout(t);const S=STATIC,snap=a=>({docs:a.map(o=>({id:o.id,data:()=>o}))});EV=rows(snap(S.events));AS=rows(snap(S.assessments));SW=S.sow;dbState='ok';redraw();return;}
+ claude.use('user').then(u=>u&&u.canEdit?u.canEdit():false).then(v=>{canEdit=!!v;drawTabs();if(cur.kind==='mark'&&!location.hash.startsWith('#fb='))markView();else redraw();}).catch(()=>{});
+ claude.use('db').then(d=>{
+  if(!d){dbState='none';clearTimeout(t);redraw();return;}
+  db=d;let got=0;const fin=()=>{if(++got>=1){clearTimeout(t);dbState='ok';}redraw();};
+  const err=()=>{clearTimeout(t);dbState='err';redraw();};
+  d.collection('events').onSnapshot(s=>{EV=rows(s);fin();},err);
+  d.collection('assessments').onSnapshot(s=>{AS=rows(s);fin();},err);
+  d.collection('sow').onSnapshot(s=>{SW=s.docs.map(x=>Object.assign({id:x.id},x.data()));fin();},err);
+ }).catch(()=>{dbState='none';clearTimeout(t);redraw();});
+}
+function redraw(){if(!(cur.kind==='cal'||cur.kind==='ass')||(cur.kind==='cal'&&calMode==='sow'))return;if(!location.hash.slice(1).match(/^(view|practice)-/)){const keep=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('form');if(keep)return;cur.kind==='cal'?calView():assView();}}
+const status=()=>dbState==='none'?'<p class="err">Dates can only be shown when you open the hub signed in to Claude.</p>':dbState==='err'?'<p class="err">The dates could not be loaded. Try again later.</p>':dbState==='slow'?'<p class="read">Still loading the dates… check your connection.</p>':dbState==='wait'?'<p class="read">Loading dates…</p>':'';
+const delBtn=(col,id)=>canEdit?'<button class="btn ghost sm" data-del="'+col+'/'+esc(id)+'">Delete</button>':'';
+function onDay(day){const out=[];for(const e of EV){const end=okDate(e.end)&&e.end>e.date?e.end:e.date;if(day>=e.date&&day<=end)out.push({t:e.title,c:'t-'+(TYPES[e.type]?e.type:'other')});}for(const a of AS)if(a.date===day)out.push({t:a.title,c:'t-ass'});return out;}
+let calMode='month';
+const calSwitch=()=>'<div class="seg" role="tablist"><button data-cm="month" aria-selected="'+(calMode==='month')+'">Month</button><button data-cm="sow" aria-selected="'+(calMode==='sow')+'">Scheme of work</button></div>';
+function calView(){
+ startData();
+ if(calMode==='sow'){main.innerHTML='<h1>Calendar</h1>'+calSwitch()+'<div id="sowbox"></div>';sowView(document.getElementById('sowbox'));document.title='Scheme of work \u00b7 IGCSE Hub';return;}if(!calM){const d=new Date();calM=new Date(d.getFullYear(),d.getMonth(),1);}
+ const y=calM.getFullYear(),m=calM.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate(),today=iso(new Date());
+ let cells='';for(let i=0;i<first;i++)cells+='<div class="cd off"></div>';
+ for(let d=1;d<=days;d++){const k=y+'-'+pad(m+1)+'-'+pad(d),its=onDay(k);cells+='<div class="cd'+(k===today?' now':'')+'"><span class="dn">'+d+'</span>'+its.slice(0,3).map(x=>'<span class="chip '+x.c+'">'+esc(x.t)+'</span>').join('')+(its.length>3?'<span class="more">+'+(its.length-3)+'</span>':'')+'</div>';}
+ const up=EV.map(e=>({d:e.date,end:e.end,t:e.title,k:TYPES[e.type]||'Other',c:'t-'+(TYPES[e.type]?e.type:'other'),id:e.id,col:'events'})).concat(AS.map(a=>({d:a.date,t:a.title,k:AKINDS[a.kind]||'Assessment',c:'t-ass',id:a.id,col:'assessments'}))).filter(x=>(okDate(x.end)&&x.end>x.d?x.end:x.d)>=today).sort((a,b)=>a.d<b.d?-1:1);
+ main.innerHTML='<h1>Calendar</h1>'+calSwitch()+'<p class="lead">Every key date for the course: lessons, holidays and assessments.</p>'+status()+
+ '<div class="calbar"><button class="btn ghost" id="cp">←</button><h2 class="mon">'+calM.toLocaleDateString('en-GB',{month:'long',year:'numeric'})+'</h2><button class="btn ghost" id="cn">→</button></div>'+
+ '<div class="cal"><b>Mon</b><b>Tue</b><b>Wed</b><b>Thu</b><b>Fri</b><b>Sat</b><b>Sun</b>'+cells+'</div>'+
+ '<div class="key"><span class="chip t-lesson">Lesson</span><span class="chip t-hw">Homework</span><span class="chip t-hol">Holiday</span><span class="chip t-event">School event</span><span class="chip t-ass">Assessment</span></div>'+
+ (canEdit?'<details class="add"><summary>Add a date</summary><form id="evf"><label>Date<input type="date" name="date" required></label><label>End date (optional)<input type="date" name="end"></label><label class="w">What is it?<input name="title" required maxlength="120" placeholder="e.g. Fiscal policy homework due"></label><label>Type<select name="type">'+Object.entries(TYPES).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select></label><button class="btn o">Save date</button><p class="fmsg"></p></form></details>':'')+
+ '<h2 class="sub2">Coming up</h2>'+(up.length?'<ul class="dl">'+up.map(x=>'<li><span class="chip '+x.c+'">'+esc(x.k)+'</span><div><b>'+esc(x.t)+'</b><small>'+nice(x.d)+(okDate(x.end)&&x.end>x.d?' to '+nice(x.end):'')+' · '+until(x.d)+'</small></div>'+delBtn(x.col,x.id)+'</li>').join('')+'</ul>':'<p class="empty">'+(dbState==='ok'?'No dates added yet.':'No dates to show yet.')+'</p>');
+ document.getElementById('cp').onclick=()=>{calM=new Date(y,m-1,1);calView();};
+ document.getElementById('cn').onclick=()=>{calM=new Date(y,m+1,1);calView();};
+ bindForm('evf','events',f=>({date:f.date.value,end:f.end.value||'',title:f.title.value.trim(),type:f.type.value}));
+ document.title='Calendar · IGCSE Hub';
+}
+function assView(){
+ startData();const today=iso(new Date()),next=AS.filter(a=>a.date>=today),past=AS.filter(a=>a.date<today).reverse();
+ const card=a=>'<li><span class="chip t-ass">'+esc(AKINDS[a.kind]||'Assessment')+'</span><div><b>'+esc(a.title)+'</b><small>'+nice(a.date)+' · '+until(a.date)+(a.topic?' · '+esc(a.topic):'')+'</small>'+(a.notes?'<p class="nt">'+esc(a.notes)+'</p>':'')+'</div>'+delBtn('assessments',a.id)+'</li>';
+ const sw=SW.map(r=>'<li><span class="chip t-lesson">'+esc(r.term||'Scheme')+'</span><div>'+(/^https:\/\//.test(r.url||'')?'<a href="'+esc(r.url)+'" target="_blank" rel="noopener"><b>'+esc(r.title)+' ↗</b></a>':'<b>'+esc(r.title)+'</b>')+(r.notes?'<p class="nt">'+esc(r.notes)+'</p>':'')+'</div>'+delBtn('sow',r.id)+'</li>').join('');
+ main.innerHTML='<h1>Assessments</h1><p class="lead">Assessment dates and the schemes of work they test. They also appear on the calendar.</p>'+status()+
+ '<h2 class="sub2">Coming up</h2>'+(next.length?'<ul class="dl">'+next.map(card).join('')+'</ul>':'<p class="empty">No assessments scheduled yet.</p>')+
+ (canEdit?'<details class="add"><summary>Add an assessment</summary><form id="asf"><label>Date<input type="date" name="date" required></label><label>Type<select name="kind">'+Object.entries(AKINDS).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select></label><label class="w">Title<input name="title" required maxlength="120" placeholder="e.g. Year 11 January mock, Paper 2"></label><label class="w">Topics covered<input name="topic" maxlength="200" placeholder="e.g. 2.1.1 and 2.1.2"></label><label class="w">Notes for students<textarea name="notes" maxlength="600" rows="3"></textarea></label><button class="btn o">Save assessment</button><p class="fmsg"></p></form></details>':'')+
+ '<h2 class="sub2">Schemes of work</h2>'+(sw?'<ul class="dl">'+sw+'</ul>':'<p class="empty">No schemes of work added yet.</p>')+
+ (canEdit?'<details class="add"><summary>Add a scheme of work</summary><form id="swf"><label class="w">Title<input name="title" required maxlength="120" placeholder="e.g. Year 11 Term 2 scheme of work"></label><label>Term<input name="term" maxlength="40" placeholder="e.g. Term 2"></label><label class="w">Link (https://)<input name="url" type="url" maxlength="500" placeholder="https://"></label><label class="w">Notes<textarea name="notes" maxlength="600" rows="2"></textarea></label><button class="btn o">Save scheme of work</button><p class="fmsg"></p></form></details>':'')+
+ (past.length?'<h2 class="sub2">Past assessments</h2><ul class="dl past">'+past.map(card).join('')+'</ul>':'');
+ bindForm('asf','assessments',f=>({date:f.date.value,kind:f.kind.value,title:f.title.value.trim(),topic:f.topic.value.trim(),notes:f.notes.value.trim()}));
+ bindForm('swf','sow',f=>({title:f.title.value.trim(),term:f.term.value.trim(),url:/^https:\/\//.test(f.url.value.trim())?f.url.value.trim():'',notes:f.notes.value.trim()}));
+ document.title='Assessments · IGCSE Hub';
+}
+function bindForm(id,col,read){
+ const f=document.getElementById(id);if(!f)return;
+ f.addEventListener('submit',async e=>{e.preventDefault();const msg=f.querySelector('.fmsg'),b=f.querySelector('button');const v=read(f);
+  if(!v.title){msg.textContent='Add a title.';return;}if('date' in v&&!okDate(v.date)){msg.textContent='Choose a date.';return;}
+  if(!db){msg.textContent='Saving needs you to be signed in to Claude.';return;}
+  b.disabled=true;msg.textContent='Saving…';
+  try{await db.collection(col).add(v);f.reset();msg.textContent='Saved.';document.activeElement&&document.activeElement.blur();setTimeout(redraw,50);}
+  catch(err){msg.textContent=err&&err.code==='invalid_argument'?'Only the teacher can add dates.':err&&err.code==='quota_exceeded'?'The calendar is full. Delete some old dates first.':'That didn’t save. Try again.';}
+  b.disabled=false;});
+}
+main.addEventListener('click',e=>{const t=e.target.closest('[data-sct]');if(t){const el=document.getElementById('sct'+t.dataset.sct);el.hidden=!el.hidden;t.textContent=el.hidden?'Scaffold':'Hide scaffold';}});
+main.addEventListener('click',e=>{const c=e.target.closest('[data-cm]');if(c){calMode=c.dataset.cm;calView();}});
+main.addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b||!db)return;
+ if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='Tap again to delete';setTimeout(()=>{if(b.isConnected){b.dataset.armed='';b.textContent='Delete';}},4000);return;}
+ b.disabled=true;try{await db.doc(b.dataset.del).delete();}catch(err){b.textContent='Couldn’t delete';}});
+
+/* ---------- teacher marking + private feedback links ---------- */
+const FORM_URL='';                 // your school Form link goes here
+const STUDENT_URL='https://YOUR-SCHOOL-SITE/economics-hub/';  // the student version's address, once hosted
+const SAMPLE={f13:'Estonia’s inflation was 4.4% in October 2018 so the government needs to bring it down. They could use fiscal policy by raising income tax. This means people have less money to spend so demand falls and prices do not rise as fast. They could also raise interest rates so people save more and spend less.'};
+let MB=[];
+async function shrink(file){const url=URL.createObjectURL(file);try{const im=await new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=url;});const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',.85));}finally{URL.revokeObjectURL(url);}}
+function markView(){
+ if(!canEdit){main.innerHTML='<h1>Marking</h1><p class="lead">This page is for teachers only. Checking your access\u2026</p>';return;}
+ const qs=Object.keys(Q).filter(k=>['f13','f14','f16'].includes(k));
+ main.innerHTML='<h1>Marking</h1><p class="lead">Mark a set of answers with Claude, check each mark, then send every student a private feedback link. Only you can see this page.</p>'+
+ '<div class="add" style="border-style:solid"><label class="mq">Question<select id="mq">'+qs.map(k=>'<option value="'+k+'">'+esc(Q[k].t)+' ('+Q[k].m+' marks)</option>').join('')+'</select></label>'+
+ '<div class="go"><label class="btn">Add photos<input type="file" id="mf" accept="image/*" multiple hidden></label><button class="btn ghost" id="mt">Add a typed answer</button><button class="btn ghost" id="ms">Try a sample answer</button></div></div>'+
+ '<div id="mlist"></div><div class="go"><button class="btn o" id="mall">Mark all with Claude</button><span id="mstat" class="read"></span></div>';
+ const q=document.getElementById('mq');
+ document.getElementById('mf').onchange=async e=>{for(const f of e.target.files){MB.push({q:q.value,ini:'',img:await shrink(f),txt:''});}e.target.value='';drawMB();};
+ document.getElementById('mt').onclick=()=>{MB.push({q:q.value,ini:'',img:null,txt:''});drawMB();};
+ document.getElementById('ms').onclick=()=>{MB.push({q:'f13',ini:'AB',img:null,txt:SAMPLE.f13});q.value='f13';drawMB();};
+ document.getElementById('mall').onclick=markAll;
+ drawMB();document.title='Marking · IGCSE Hub';
+}
+function drawMB(){
+ const el=document.getElementById('mlist');if(!el)return;
+ el.innerHTML=MB.length?MB.map((r,i)=>'<section class="mrow"><div class="mhead"><label>Initials<input data-i="'+i+'" data-f="ini" value="'+esc(r.ini)+'" maxlength="6" placeholder="e.g. AB"></label><span class="read">'+esc(Q[r.q].t)+'</span><button class="btn ghost sm" data-rm="'+i+'">Remove</button></div>'+
+  (r.img?'<img class="mimg" alt="Student answer '+(i+1)+'" src="'+(r.src||(r.src=URL.createObjectURL(r.img)))+'">':'<textarea data-i="'+i+'" data-f="txt" rows="5" placeholder="Paste or type the student’s answer">'+esc(r.txt)+'</textarea>')+
+  (r.res?'<div class="mres"><label>Mark<input type="number" min="0" max="'+Q[r.q].m+'" data-i="'+i+'" data-f="mark" value="'+r.res.mark+'"> / '+Q[r.q].m+'</label>'+
+   '<label>What you did well (one per line)<textarea rows="3" data-i="'+i+'" data-f="hits">'+esc(r.res.hits.join('\n'))+'</textarea></label>'+
+   '<label>To get more marks (one per line)<textarea rows="3" data-i="'+i+'" data-f="missing">'+esc(r.res.missing.join('\n'))+'</textarea></label>'+
+   '<label>Next time<textarea rows="2" data-i="'+i+'" data-f="next">'+esc(r.res.next)+'</textarea></label>'+
+   '<div class="go"><button class="btn o" data-link="'+i+'">Create feedback link</button><button class="btn ghost" data-prev="'+i+'">Preview what the student sees</button></div><div id="ml'+i+'"></div></div>':(r.busy?'<p class="read">Marking…</p>':r.err?'<p class="err">'+esc(r.err)+'</p>':''))+
+  '</section>').join(''):'<p class="empty">No answers yet. Add photos, type an answer, or try the sample.</p>';
+}
+main.addEventListener('input',e=>{const t=e.target;if(!t.dataset||t.dataset.i===undefined||!MB[t.dataset.i])return;const r=MB[t.dataset.i],f=t.dataset.f;
+ if(f==='ini'||f==='txt')r[f]=t.value;else if(r.res){if(f==='mark')r.res.mark=Math.max(0,Math.min(Q[r.q].m,parseInt(t.value,10)||0));else if(f==='next')r.res.next=t.value;else r.res[f]=t.value.split('\n').map(x=>x.trim()).filter(Boolean);}});
+main.addEventListener('click',e=>{const t=e.target.closest('[data-rm],[data-link],[data-prev]');if(!t||cur.kind!=='mark')return;
+ if(t.dataset.rm!==undefined){MB.splice(+t.dataset.rm,1);drawMB();}
+ else if(t.dataset.link!==undefined)makeLink(+t.dataset.link);
+ else if(t.dataset.prev!==undefined){const r=MB[+t.dataset.prev];fbShow(fbData(r),true);}});
+async function markAll(){
+ const st=document.getElementById('mstat');if(!sampler){st.textContent='Claude marking isn’t available here.';return;}
+ const todo=MB.filter(r=>!r.res&&(r.img||r.txt.trim()));if(!todo.length){st.textContent='Add an answer first.';return;}
+ for(const[n,r]of todo.entries()){st.textContent='Marking '+(n+1)+' of '+todo.length+'…';r.busy=true;r.err='';drawMB();
+  const x=Q[r.q];const prompt='You are an experienced Edexcel IGCSE Economics examiner marking a Year 11 practice answer. Mark accurately against the mark scheme; be encouraging but honest. Write feedback to the student as "you", in British English, short and specific.\n\nQUESTION ('+x.m+' marks)\n'+(x.ctx?'Extract: '+x.ctx+'\n':'')+x.q+'\n\nMARK SCHEME\n'+x.ms+'\n\nMODEL ANSWER\n'+x.model+'\n\nSTUDENT ANSWER\n'+(r.img?'Handwritten, in the attached image. Transcribe it first.':r.txt)+'\n\nReply with JSON only: {"read":"the answer as you read it","mark":0,"hits":["max 3 short points earned, tagged (K)/(Ap)/(An)/(Ev)"],"missing":["max 3 short points that would earn the missing marks"],"next":"one sentence"}';
+  try{const o={modelTier:'default'};if(r.img)o.images=[r.img];const res=await sampler(prompt,o);const j=JSON.parse((res.text||'').match(/\{[\s\S]*\}/)[0]);
+   r.res={mark:Math.max(0,Math.min(x.m,parseInt(j.mark,10)||0)),hits:(j.hits||[]).map(String).slice(0,4),missing:(j.missing||[]).map(String).slice(0,4),next:String(j.next||'')};}
+  catch(err){r.err=err&&err.code==='rate_limited'?'Too many at once. Wait a minute, then press Mark all again.':'Claude couldn’t mark this one. Press Mark all to retry.';}
+  r.busy=false;drawMB();}
+ st.textContent='Done. Check each mark, then create the links.';
+}
+const fbData=r=>({q:r.q,i:(r.ini||'').slice(0,6),m:r.res.mark,h:r.res.hits,x:r.res.missing,n:r.res.next});
+async function enc(o){const b=new TextEncoder().encode(JSON.stringify(o));let out,p='j';
+ try{if(window.CompressionStream){out=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());p='z';}}catch(e){}
+ out=out||b;let s2='';out.forEach(c=>s2+=String.fromCharCode(c));return p+btoa(s2).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+async function dec(t){const p=t[0],b=atob(t.slice(1).replace(/-/g,'+').replace(/_/g,'/'));const u=Uint8Array.from(b,c=>c.charCodeAt(0));
+ const raw=p==='z'?new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()):u;return JSON.parse(new TextDecoder().decode(raw));}
+async function makeLink(i){
+ const r=MB[i],box=document.getElementById('ml'+i),url=STUDENT_URL+'#fb='+await enc(fbData(r));
+ box.innerHTML='<div class="linkbox"><div class="qr" id="qr'+i+'"></div><div><p class="read">Private link for '+esc(r.ini||'this student')+'. Send it by Satchel message or email, or print the QR code.</p><input class="lk" readonly value="'+esc(url)+'"><div class="go"><button class="btn sm" id="cp'+i+'">Copy link</button></div><p class="read">Demo: the link opens the student version of the hub once it is hosted. Until then, use Preview.</p></div></div>';
+ document.getElementById('cp'+i).onclick=async ev=>{try{await navigator.clipboard.writeText(url);ev.target.textContent='Copied';}catch(e){box.querySelector('.lk').select();ev.target.textContent='Press Ctrl+C / Copy';}};
+ try{await loadQR();new QRCode(document.getElementById('qr'+i),{text:url,width:180,height:180,correctLevel:QRCode.CorrectLevel.L});}catch(e){document.getElementById('qr'+i).textContent='QR code unavailable';}
+}
+let qrP=null;function loadQR(){return qrP||(qrP=new Promise((r,j)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=r;sc.onerror=j;document.head.appendChild(sc);}));}
+async function fbOpen(t){try{fbShow(await dec(t),false);}catch(e){main.innerHTML='<h1>Your feedback</h1><p class="err">This feedback link is incomplete. Ask your teacher to send it again.</p>';}}
+function fbShow(d,preview){
+ const x=Q[d.q];if(!x){main.innerHTML='<p class="err">This feedback is for a question that is no longer in the hub.</p>';return;}
+ const band=(BANDS[x.m]||[]).find(b=>d.m>=b[0]&&d.m<=b[1]),li=a=>(a||[]).length?'<ul>'+a.map(t=>'<li>'+tagHtml(String(t)).replace(/\((K|Ap|An|Ev)\)/g,(m0,g)=>'<span class="tg tg-'+g.toLowerCase()+'">'+g+'</span>')+'</li>').join('')+'</ul>':'<p>None.</p>';
+ main.innerHTML=(preview?'<div class="demo"><b>Preview:</b> this is exactly what the student sees when they open their link. <button class="btn ghost sm" id="pback">Back to marking</button></div>':'')+
+ '<h1>Your feedback</h1><p class="lead">'+(d.i?'For '+esc(d.i)+' · ':'')+esc(x.t)+'</p>'+
+ '<section class="result"><div class="score">'+(+d.m||0)+' / '+x.m+'</div><p>'+(band?esc(band[2]):'')+'</p>'+
+ '<h3>What you did well</h3>'+li(d.h)+'<h3>To get more marks</h3>'+li(d.x)+'<h3>Next time</h3><p>'+esc(d.n||'')+'</p>'+
+ '<details class="add"><summary>See the question and model answer</summary>'+(x.ctx?'<section class="extract"><h2>Extract</h2><p>'+esc(x.ctx)+'</p></section>':'')+'<p class="qtext">'+esc(x.q)+'</p><div class="model">'+tagHtml(x.model)+'</div></details>'+
+ '<div class="go"><a class="btn o" href="#practice-'+esc(d.q)+'">Try this question again</a></div></section>';
+ if(preview)document.getElementById('pback').onclick=()=>markView();
+ document.title='Your feedback · IGCSE Hub';window.scrollTo(0,0);
+}
+
+/* ---------- scheme of work (long-term plan) ---------- */
+const E3=t=>[t,t,t];
+const SOW=[
+['2026-08-31',1,'T1','Pop quiz',['Students in','Introduction','Pop quiz'],''],
+['2026-09-07',2,'','',['2.1.1 (a) Economic growth','2.1.1 Economic growth','12-markers'],'12-markers'],
+['2026-09-14',3,'','',['2.1.1 Economic growth','2.1.1 Economic growth','2.1.1 (b) Inflation'],''],
+['2026-09-21',4,'','',E3('2.1.1 (b) Inflation'),''],
+['2026-09-28',5,'','',E3('2.1.1 (c) Unemployment'),''],
+['2026-10-05',6,'','','mock:Mocks: 7 October',''],
+['2026-10-12',7,'','','hol:October half term',''],
+['2026-10-19','','','','mock:Mocks',''],
+['2026-10-26',8,'','RP1 (O)',E3('2.1.1 (d) Current account'),''],
+['2026-11-02',9,'','',E3('2.1.1 (e) Protection of the environment'),''],
+['2026-11-09',10,'','RP1 (C)',E3('2.1.1 (f) Redistribution of income'),''],
+['2026-11-16',11,'','PTC',E3('2.1.2 (a) Fiscal policy'),''],
+['2026-11-23',12,'','',E3('2.1.2 (b) Monetary policy'),''],
+['2026-11-30',13,'Day off: National Day, Wed 2 to Fri 4 Dec','',E3('2.1.2 (c) Supply-side policy'),''],
+['2026-12-07',14,'','',E3('Exam practice'),''],
+['2026-12-14','','','','hol:Winter holidays (14 December 2026 to 1 January 2027)',''],
+['2027-01-04',15,'T2','',E3('2.1.2 (d) Government controls'),''],
+['2027-01-11',16,'','',E3('Exam practice'),''],
+['2027-01-18',17,'','Mocks','mock:Mocks 1.1 to 2.1',''],
+['2027-01-25',18,'','Mocks','mock:Mocks 1.1 to 2.1',''],
+['2027-02-01',19,'','',['2.2.2 International trade (a)','2.2.2 International trade (b)','2.2.2 International trade (c)'],''],
+['2027-02-08',20,'Ramadan begins (expected): shorter school day','',['2.2.2 International trade (d)','2.2.2 International trade (e)','2.2.2 International trade (f)'],''],
+['2027-02-15',21,'','RP2 (C)',['Mock feedback: Paper 1','Mock feedback: Paper 2','Feed-forward lesson'],''],
+['2027-02-22',22,'','PTC',['2.2.3 Exchange rates (a)','2.2.3 Exchange rates (b)','2.2.3 Exchange rates (b)'],''],
+['2027-03-01',23,'','',['2.2.3 Exchange rates (c)','2.2.3 Exchange rates (d)','Revision'],''],
+['2027-03-08',24,'Days off: Eid Al Fitr, Mon 8 to Fri 12 Mar (expected)','','one:Paper 1 walk-through',''],
+['2027-03-15',25,'','','one:Paper 2 walk-through',''],
+['2027-03-22',26,'','','one:Paper 1 walk-through',''],
+['2027-03-29',27,'','','one:Paper 2 walk-through',''],
+['2027-04-05','','','','hol:Spring holidays (5 to 9 April 2027)',''],
+['2027-04-12',29,'T3','','one:Paper 1 walk-through',''],
+['2027-04-19',30,'','','one:Paper 2 walk-through',''],
+['2027-04-26',31,'','','one:Paper 1 walk-through',''],
+['2027-05-03',32,'','','one:Paper 2 walk-through',''],
+['2027-05-10',33,'','','exam:Thursday 13 May: IGCSE Paper 1',''],
+['2027-05-17',34,'Days off: Eid Al Adha, Mon 17 to Tue 18 May','','hol:Eid Al Adha (17 to 18 May)',''],
+['2027-05-24',35,'','','exam:Tuesday 25 May: IGCSE Paper 2',''],
+['2027-05-31',36,'','',['','',''],''],['2027-06-07',37,'','',['','',''],''],['2027-06-14',38,'','',['','',''],''],['2027-06-21',39,'','',['','',''],''],['2027-06-28',40,'','',['','',''],'']
+];
+function sowView(tgt){
+ const today=iso(new Date());let curI=-1;SOW.forEach((r,i)=>{if(r[0]<=today)curI=i;});
+ const ds=v=>{const d=new Date(v+'T12:00:00');return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit'});};
+const sowHw=r=>{const L=Array.isArray(r[4])?r[4]:[];const seen=new Set();const h=HW.filter(h=>{const p=P.find(p=>p.id===h.sec);if(!p||!L.some(x=>x.startsWith(p.sp)))return false;const w=SOW.find(q=>Array.isArray(q[4])&&q[4].some(x=>x.startsWith(p.sp)));return w===r;});
+ return h.length?h.map(h=>'<a class="sowhw" href="#view-gov-'+h.p+'-'+h.p+'">'+esc(h.s||h.l)+' <small>booklet p. '+h.p+' \u2192</small></a>').join(''):esc(r[5]);};
+ const row=(r,i)=>{const L=r[4],band=typeof L==='string'?L.split(':'):null,cls=band?' r-'+band[0]:'';
+  return '<tr class="'+cls+(i===curI?' r-now':'')+'"'+(i===curI?' id="sownow"':'')+'><th scope="row">'+ds(r[0])+'</th><td class="c">'+esc(r[1])+'</td><td class="'+(r[2].length>3?'off2':'c')+'">'+esc(r[2])+'</td><td class="c">'+esc(r[3])+'</td>'+
+  (band?'<td colspan="3" class="band">'+esc(band.slice(1).join(':'))+'</td>':L.map(x=>'<td>'+esc(x)+'</td>').join(''))+'<td class="nt">'+sowHw(r)+'</td></tr>';};
+ (tgt||main).innerHTML='<p class="lead">Year 11 Edexcel IGCSE Economics long-term plan, 2026–27. Three lessons a week. Swipe sideways on a phone to see every column.</p>'+
+ '<div class="go" style="margin-bottom:12px">'+(curI>=0?'<button class="btn o" id="tonow">Jump to this week</button>':'')+'<span class="key" style="margin:0"><span class="chip t-lesson">Lessons</span><span class="chip t-hol" style="background:#e6c200;color:#1b2a33">Holiday</span><span class="chip" style="background:#4a78c8">Mocks and exams</span></span></div>'+
+ '<div class="scroll sowwrap"><table class="sow"><thead><tr><th>Week starting</th><th>Week</th><th>Term / days off</th><th>RP / assessment</th><th>Lesson 1</th><th>Lesson 2</th><th>Lesson 3</th><th>Homework</th></tr></thead><tbody>'+SOW.map(row).join('')+'</tbody></table></div>'+
+ '<h2 class="sub2">IGCSE exams</h2><div class="scroll"><table class="sow exams"><thead><tr><th>Code</th><th>Paper</th><th>Date</th><th>Session</th><th>Length</th></tr></thead><tbody>'+
+ '<tr><td>4EC1 01</td><td>Paper 1: Microeconomics and Business Economics</td><td>Thursday 13 May 2027</td><td>Afternoon</td><td>1h 30m</td></tr>'+
+ '<tr><td>4EC1 02</td><td>Paper 2: Macroeconomics and the Global Economy</td><td>Tuesday 25 May 2027</td><td>Afternoon</td><td>1h 30m</td></tr></tbody></table></div>';
+ const b=document.getElementById('tonow');if(b)b.onclick=()=>{const r=document.getElementById('sownow');r&&r.scrollIntoView({behavior:'smooth',block:'center'});};
+}
+function route(){
+ const h=location.hash.slice(1);let o=null;
+ if(!h.startsWith('practice-')){clearInterval(tId);tRun=false;}
+ if(h.startsWith('fb=')){fbOpen(h.slice(3));return;}
+ if(h.startsWith('view-')&&viewer(h.slice(5)))return;
+ if(h.startsWith('practice-')&&Q[h.slice(9)]){const k=h.slice(9);cur=T.find(t=>t.items.some(i=>i.id===Q[k].from))||cur;drawTabs();practice(k);return;}
+ if(!h||h==='home')cur=HOME;
+ for(const t of T){if(t.id===h)cur=t;const f=t.items.find(x=>x.id===h);if(f){cur=t;o=f;}}
+ drawTabs();o?detail(o):home();
+}
+main.addEventListener('click',e=>{const b=e.target.closest('.obj');if(b)location.hash=b.dataset.id;const t=e.target.closest('.tile');if(t)location.hash=t.dataset.tab;});
+window.addEventListener('hashchange',route);
+startData();
+if(!location.hash.startsWith('#fb=')&&location.hash!=='#home'){try{history.replaceState(null,'','#home');}catch(e){location.hash='home';}}
+route();
+}
+</script>
+</body>
+</html>
