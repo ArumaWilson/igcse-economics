@@ -951,7 +951,9 @@ const sowHw=r=>{const L=Array.isArray(r[4])?r[4]:[];const seen=new Set();const h
  '<tr><td>4EC1 02</td><td>Paper 2: Macroeconomics and the Global Economy</td><td>Tuesday 25 May 2027</td><td>Afternoon</td><td>1h 30m</td></tr></tbody></table></div>';
  const b=document.getElementById('tonow');if(b)b.onclick=()=>{const r=document.getElementById('sownow');r&&r.scrollIntoView({behavior:'smooth',block:'center'});};
 }
-function route(){try{nowLine();}catch(e){}if(location.hash==='#teacher'){LS.set('hub-teacher',1);history.replaceState(null,'','#home');}if(location.hash==='#student'){LS.set('hub-teacher',0);history.replaceState(null,'','#home');}
+function setMf(){try{const l=document.querySelector('link[rel=manifest]');if(l)l.href=LS.get('hub-teacher',0)?'manifest-teacher.webmanifest':'manifest.webmanifest';}catch(e){}}
+(function(){let n=0,t=0;document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('.who')||e.target.closest('#dark'))return;const now=Date.now();n=(now-t<700)?n+1:1;t=now;if(n>=5){n=0;LS.set('hub-teacher',LS.get('hub-teacher',0)?0:1);setMf();location.hash='#home';route();}});})();
+function route(){try{nowLine();}catch(e){}if(location.hash==='#teacher'){LS.set('hub-teacher',1);history.replaceState(null,'','#home');}if(location.hash==='#student'){LS.set('hub-teacher',0);history.replaceState(null,'','#home');}setMf();
  const h=location.hash.slice(1);let o=null;
  if(!h.startsWith('practice-')){clearInterval(tId);tRun=false;}
  if(h.startsWith('fb=')){fbOpen(h.slice(3));return;}
@@ -966,7 +968,7 @@ function route(){try{nowLine();}catch(e){}if(location.hash==='#teacher'){LS.set(
 main.addEventListener('click',e=>{const b=e.target.closest('.obj');if(b)location.hash=b.dataset.id;const t=e.target.closest('.tile');if(t)location.hash=t.dataset.tab;});
 window.addEventListener('hashchange',route);
 startData();
-if(!location.hash.startsWith('#fb=')&&location.hash!=='#home'){try{history.replaceState(null,'','#home');}catch(e){location.hash='home';}}
+if(!location.hash.startsWith('#fb=')&&!['#home','#teacher','#student'].includes(location.hash)){try{history.replaceState(null,'','#home');}catch(e){location.hash='home';}}
 route();
 }
 
