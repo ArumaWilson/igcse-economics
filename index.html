@@ -191,7 +191,7 @@ html.dark{filter:invert(1) hue-rotate(180deg);background:#fff}html.dark img,html
 @media(max-width:600px){.wrap{padding:18px 14px}.tiles{gap:10px}.tile{aspect-ratio:auto;min-height:118px;padding:14px 10px;gap:6px;border-radius:14px}.tile svg{width:40px;height:40px}.tile b{font-size:15px}.tile span{font-size:12px}
 h2.tgrp{margin:14px 0 6px}.lead{margin:0 0 14px}.srch{margin:0 0 12px}main>h1:first-child{font-size:30px;margin-bottom:4px}.a2hs{margin-top:14px}}
 header.top{padding-top:env(safe-area-inset-top)}
-.myhubs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 12px}.mhl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#667;margin-right:4px}.mh{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid #c9cfdb;text-decoration:none;color:#1d2f57;background:#fff}.mh.on{background:#1d2f57;color:#fff;border-color:#1d2f57}
+.hubsmode #nowline,.hubsmode #tabs{display:none}.yrs{display:grid;gap:12px;margin-top:8px}.yr{display:block;padding:20px 18px;border-radius:14px;background:#1d2f57;color:#fff;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.12)}.yr b{display:block;font-family:Georgia,serif;font-size:26px}.yr span{display:block;margin-top:4px;color:#e8c872;font-size:14px}.yr:nth-child(2){background:#2f4a7f}.yr:nth-child(3){background:#43648f}.myhubs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 12px}.mhl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#667;margin-right:4px}.mh{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid #c9cfdb;text-decoration:none;color:#1d2f57;background:#fff}.mh.on{background:#1d2f57;color:#fff;border-color:#1d2f57}
 </style>
 </head>
 <body>
@@ -587,7 +587,7 @@ function nowLine(){const el=document.getElementById('nowline');if(!el)return;con
  const td=iso(new Date()),ex=td<='2027-05-13'?['2027-05-13','Paper 1']:td<='2027-05-25'?['2027-05-25','Paper 2']:null;const dd=ex?Math.round((new Date(ex[0]+'T00:00:00')-new Date(td+'T00:00:00'))/864e5):null;
  el.innerHTML='<b>This week:</b> '+esc(t)+' <span>Lessons \u203a</span>'+(ex?' <em>\u00b7 '+(dd===0?ex[1]+' is today: good luck!':dd+' days to '+ex[1])+'</em>':'');}
 function home(){
- if(cur===HOME){main.innerHTML='<h1>Welcome</h1><p class="lead">Everything for the course in one place. Search, or choose a section.</p>'+(LS.get('hub-teacher',0)?'<div class="myhubs"><span class="mhl">My hubs</span><a class="mh on" href="#home">Year 11 IGCSE</a><a class="mh" href="https://arumawilson.github.io/year12-economics/">Year 12 A-Level</a><a class="mh" href="https://arumawilson.github.io/y13-economics/">Year 13 A-Level</a></div>':'')+'<div class="srch"><input id="srch" type="search" placeholder="\ud83d\udd0d Search: e.g. tariffs, inflation, fiscal" autocomplete="off"><div id="sres"></div></div><div class="tiles">'+['macro','policies','trade','revision','exam-structure','spec','calendar','assessments'].map(id=>T.find(t=>t.id===id)).filter(Boolean).map(t=>'<button class="tile" data-tab="'+t.id+'">'+svg(t.k)+'<b>'+esc(t.tab)+'</b><span>'+esc(t.sp||'')+'</span></button>').join('')+'</div>';document.title='IGCSE Economics Hub';return;}
+ if(cur===HOME){main.innerHTML='<h1>Welcome</h1><p class="lead">Everything for the course in one place. Search, or choose a section.</p>'+(LS.get('hub-teacher',0)?'<div class="myhubs"><a class="mh" href="#hubs">\u2039 All classes</a></div>':'')+'<div class="srch"><input id="srch" type="search" placeholder="\ud83d\udd0d Search: e.g. tariffs, inflation, fiscal" autocomplete="off"><div id="sres"></div></div><div class="tiles">'+['macro','policies','trade','revision','exam-structure','spec','calendar','assessments'].map(id=>T.find(t=>t.id===id)).filter(Boolean).map(t=>'<button class="tile" data-tab="'+t.id+'">'+svg(t.k)+'<b>'+esc(t.tab)+'</b><span>'+esc(t.sp||'')+'</span></button>').join('')+'</div>';document.title='IGCSE Economics Hub';return;}
  if(cur.kind==='spec')return specView();if(cur.kind==='rg')return rgView();if(cur.kind==='xs')return xsView();if(cur.kind==='cal')return calView();if(cur.kind==='ass')return assView();if(cur.kind==='mark')return markView();if(cur.kind==='sow')return sowView();
  if(!cur.items.length){main.innerHTML='<h1>'+esc(cur.h)+'</h1><p class="lead">'+esc(cur.lead)+'</p><p class="empty">Nothing added yet. Lessons, booklet pages and exam practice will appear here.</p>';document.title=cur.h+' \u00b7 IGCSE Hub';return;}
  main.innerHTML='<h1>'+esc(cur.h)+'</h1><p class="lead">'+esc(cur.lead)+'</p><div class="grid">'+
@@ -953,8 +953,11 @@ const sowHw=r=>{const L=Array.isArray(r[4])?r[4]:[];const seen=new Set();const h
 }
 function setMf(){try{const l=document.querySelector('link[rel=manifest]');if(l)l.href=LS.get('hub-teacher',0)?'manifest-teacher.webmanifest':'manifest.webmanifest';}catch(e){}}
 (function(){let n=0,t=0;document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('.who')||e.target.closest('#dark'))return;const now=Date.now();n=(now-t<700)?n+1:1;t=now;if(n>=5){n=0;LS.set('hub-teacher',LS.get('hub-teacher',0)?0:1);setMf();location.hash='#home';route();}});})();
-function route(){try{nowLine();}catch(e){}if(location.hash==='#teacher'){LS.set('hub-teacher',1);history.replaceState(null,'','#home');}if(location.hash==='#student'){LS.set('hub-teacher',0);history.replaceState(null,'','#home');}setMf();
+function route(){try{nowLine();}catch(e){}if(location.hash==='#teacher'){LS.set('hub-teacher',1);history.replaceState(null,'','#hubs');}if(location.hash==='#student'){LS.set('hub-teacher',0);history.replaceState(null,'','#home');}setMf();
  const h=location.hash.slice(1);let o=null;
+ const hb=(h==='hubs'&&LS.get('hub-teacher',0));document.body.classList.toggle('hubsmode',!!hb);
+ try{const ey=document.querySelector('.eyebrow'),tt=document.querySelector('.ttl');if(!ey.dataset.o){ey.dataset.o=ey.textContent;tt.dataset.o=tt.textContent;}ey.textContent=hb?'Years 11 \u00b7 12 \u00b7 13':ey.dataset.o;tt.textContent=hb?'Economics':tt.dataset.o;}catch(e){}
+ if(hb){cur=HOME;tabs.innerHTML='';main.innerHTML='<h1>Choose a class</h1><div class="yrs"><a class="yr" href="#home"><b>Year 11</b><span>Edexcel IGCSE Economics (4EC1)</span></a><a class="yr" href="https://arumawilson.github.io/year12-economics/"><b>Year 12</b><span>A-Level Economics</span></a><a class="yr" href="https://arumawilson.github.io/y13-economics/"><b>Year 13</b><span>A-Level Economics</span></a></div>';document.title='Economics \u00b7 Ms Wilson';scrollTo(0,0);return;}
  if(!h.startsWith('practice-')){clearInterval(tId);tRun=false;}
  if(h.startsWith('fb=')){fbOpen(h.slice(3));return;}
  if(h.startsWith('view-')&&viewer(h.slice(5)))return;
@@ -968,7 +971,7 @@ function route(){try{nowLine();}catch(e){}if(location.hash==='#teacher'){LS.set(
 main.addEventListener('click',e=>{const b=e.target.closest('.obj');if(b)location.hash=b.dataset.id;const t=e.target.closest('.tile');if(t)location.hash=t.dataset.tab;});
 window.addEventListener('hashchange',route);
 startData();
-if(!location.hash.startsWith('#fb=')&&!['#home','#teacher','#student'].includes(location.hash)){try{history.replaceState(null,'','#home');}catch(e){location.hash='home';}}
+if(!location.hash.startsWith('#fb=')&&!['#home','#teacher','#student','#hubs'].includes(location.hash)){try{history.replaceState(null,'','#home');}catch(e){location.hash='home';}}
 route();
 }
 
