@@ -192,7 +192,7 @@ html.dark{filter:invert(1) hue-rotate(180deg);background:#fff}html.dark img,html
 h2.tgrp{margin:14px 0 6px}.lead{margin:0 0 14px}.srch{margin:0 0 12px}main>h1:first-child{font-size:30px;margin-bottom:4px}.a2hs{margin-top:14px}}
 header.top{padding-top:env(safe-area-inset-top)}
 .hubsmode #nowline,.hubsmode #tabs{display:none}.hubsmode .who .dot{display:none}.hubsmode .who{font-size:0}.hubsmode .who #dark{font-size:16px}.yrs{display:grid;gap:12px;margin-top:8px}.yr{display:block;padding:20px 18px;border-radius:14px;background:#1d2f57;color:#fff;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.12)}.yr b{display:block;font-family:Georgia,serif;font-size:26px}.yr span{display:block;margin-top:4px;color:#e8c872;font-size:14px}.yr.y2{background:#2f4a7f}.yr.soon{opacity:.55;cursor:default;box-shadow:none}.yrs+.mh,.hubsmode main>.mh{display:inline-block;margin-bottom:10px}.yr.yrb{background:#0f4c5c}.yr.yrc{background:#5b3f8c}.myhubs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 12px}.mhl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#667;margin-right:4px}.mh{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid #c9cfdb;text-decoration:none;color:#1d2f57;background:#fff}.mh.on{background:#1d2f57;color:#fff;border-color:#1d2f57}
-</style>
+#updb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:99;background:#e9a23b;color:#1d2f57;font:700 15px system-ui,sans-serif;border:0;border-radius:999px;padding:12px 20px;box-shadow:0 4px 14px rgba(0,0,0,.25)}</style>
 </head>
 <body>
 <header class="top">
@@ -976,6 +976,16 @@ route();
 }
 
 try{if('serviceWorker' in navigator&&/^https:/.test(location.protocol)&&!/claude\./.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
+
+/* auto-update: when a newer version is published, reload (or offer to) */
+const APPV='20261211123942';
+(function(){if(!/github\.io$/.test(location.hostname)||APPV.indexOf('__')===0)return;let shown=false;
+ const quiet=()=>['','#home','#hubs','#hubs-a','#now'].includes(location.hash)&&!document.querySelector('textarea:focus,input:focus');
+ const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===APPV)return;
+  let tried='';try{tried=sessionStorage.getItem('appv-try')||''}catch(e){}
+  if(quiet()&&tried!==j.v){try{sessionStorage.setItem('appv-try',j.v)}catch(e){}location.reload();return;}
+  if(shown)return;shown=true;const b=document.createElement('button');b.id='updb';b.textContent='New version ready: tap to update';b.onclick=()=>location.reload();document.body.appendChild(b);}).catch(()=>{});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk();});window.addEventListener('pageshow',chk);setInterval(chk,120000);setTimeout(chk,2500);})();
 </script>
 </body>
 </html>
